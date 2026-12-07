@@ -15,7 +15,7 @@
 <div class="topbar"><div class="wrap"><strong>MARENGO UNION ELEMENTARY CSD #165</strong><span class="office" data-office></span></div></div>
 <header class="nav"><div class="wrap">
   <a class="brand" href="index.html" aria-label="D165.IT home"><img src="assets/d165-it-logo-reverse.png" alt="D165.IT" width="77" height="36"></a>
-  <nav class="navlinks" aria-label="Technology"><a href="index.html">Home</a><a href="status.html">Status</a><a href="help.html">Quick fixes</a><a href="track.html">Track a ticket</a><a href="devices.html">Devices & fees</a><a href="safety.html">Safety & policies</a></nav>
+  <nav class="navlinks" aria-label="Technology"><a href="index.html">Home</a><a href="status.html">Status</a><a href="help.html">Quick fixes</a><a href="track.html">Track a ticket</a><a href="devices.html">Devices & fees</a><a href="recovery.html">Device recovery</a><a href="safety.html">Safety & policies</a></nav>
   <a class="btn btn-mint navcta" href="ticket.html">Submit a ticket</a>
 </div></header>
 <div class="alert" data-alert hidden role="region" aria-label="Alert"><div class="wrap"><p></p><button type="button" aria-label="Dismiss alert">×</button></div></div>
@@ -35,12 +35,33 @@
         <label class="field" data-if="studentid" hidden>Student ID #<input class="input" name="studentId" inputmode="numeric" placeholder="Student ID number"></label>
       </div>
       <div data-step="2" hidden style="display:flex;flex-direction:column;gap:16px">
-        <fieldset><legend>What's this about?</legend><div class="chips"><button type="button" class="chip" data-cat="device" aria-pressed="false">Chromebook / laptop</button><button type="button" class="chip" data-cat="damage" aria-pressed="false">Damaged or lost device</button><button type="button" class="chip" data-cat="account" aria-pressed="false">Account or password</button><button type="button" class="chip" data-cat="wifi" aria-pressed="false">Wi-Fi / internet</button><button type="button" class="chip" data-cat="print" aria-pressed="false">Printing</button><button type="button" class="chip" data-cat="av" aria-pressed="false">Display / audio</button><button type="button" class="chip" data-cat="app" aria-pressed="false">Software or app</button><button type="button" class="chip" data-cat="other" aria-pressed="false">Something else</button></div></fieldset>
+        <fieldset><legend>What's this about?</legend><div class="chips"><button type="button" class="chip" data-cat="device" aria-pressed="false">Chromebook / laptop</button><button type="button" class="chip" data-cat="damage" aria-pressed="false">Damaged or lost device</button><button type="button" class="chip" data-cat="account" aria-pressed="false">Account or password</button><button type="button" class="chip" data-cat="wifi" aria-pressed="false">Wi-Fi / internet</button><button type="button" class="chip" data-cat="print" aria-pressed="false">Printing</button><button type="button" class="chip" data-cat="av" aria-pressed="false">Display / audio</button><button type="button" class="chip" data-cat="app" aria-pressed="false">Problem with software or an app</button><button type="button" class="chip" data-cat="software" aria-pressed="false">New software request (staff)</button><button type="button" class="chip" data-cat="data" aria-pressed="false">Student data request (parent/guardian)</button><button type="button" class="chip" data-cat="other" aria-pressed="false">Something else</button></div></fieldset>
         <div class="formgrid">
           <label class="field" data-if="tag">Device asset tag<input class="input" name="asset" placeholder="Sticker on the bottom of the device"></label>
           <label class="field" data-if="damage" hidden>What happened?<select class="input" name="damage"><option>Dropped / cracked screen</option><option>Liquid spill</option><option>Keys or trackpad damaged</option><option>Lost</option><option>Stolen (police report needed)</option></select></label>
           <label class="field" data-if="account" hidden>Which account?<select class="input" name="account"><option>Google / district email</option><option>Clever</option><option>Qmlativ</option><option>Other system</option></select></label>
           <label class="field" data-if="room" hidden>Room or location<input class="input" name="room" placeholder="e.g. Room 112, library, gym"></label>
+        </div>
+        <div data-if="software" hidden style="display:flex;flex-direction:column;gap:16px">
+          <p style="margin:0;padding:14px 16px;border-radius:12px;background:var(--green-lt);font-size:14px;color:var(--ink-2)">New apps and websites go through student data privacy (SOPPA) review and the district approval chain before anyone uses them with students. Please don't create student accounts until it's approved.</p>
+          <div class="formgrid">
+            <label class="field">App or website name<input class="input" name="swName" data-req-software></label>
+            <label class="field">Link to the product<input class="input" name="swUrl" type="url" placeholder="https://"></label>
+            <label class="field">Grade(s) and subject<input class="input" name="swGrades" placeholder="e.g. 3rd grade math"></label>
+            <label class="field">Will students log in or enter information?<select class="input" name="swData"><option>Yes</option><option>No — teacher use only</option><option>Not sure</option></select></label>
+            <label class="field">Cost<select class="input" name="swCost"><option>Free</option><option>Paid — needs a purchase</option><option>Free trial / freemium</option><option>Not sure</option></select></label>
+          </div>
+        </div>
+        <div data-if="data" hidden style="display:flex;flex-direction:column;gap:16px">
+          <p style="margin:0;padding:14px 16px;border-radius:12px;background:var(--green-lt);font-size:14px;color:var(--ink-2)">Under Illinois SOPPA you may inspect, review, request a copy of, or ask us to correct your child's covered information held by the district, its vendors, or ISBE. We respond within 45 days. We'll contact you to verify your identity and relationship to the student before releasing anything.</p>
+          <div class="formgrid">
+            <label class="field">What would you like?<select class="input" name="dataType"><option>Inspect and review my child's information</option><option>Electronic copy (free)</option><option>Paper copy (up to $0.35/page)</option><option>Correct information that is wrong</option></select></label>
+            <label class="field">Student's full name<input class="input" name="dataStudent" data-req-data></label>
+            <label class="field">Student's school<select class="input" name="dataSchool"><option>Locust</option><option>Grant</option><option>MCMS</option></select></label>
+            <label class="field">Parent/guardian phone<input class="input" name="dataPhone" type="tel" autocomplete="tel" data-req-data></label>
+            <label class="field" style="grid-column:1/-1">Parent/guardian mailing address<input class="input" name="dataAddress" autocomplete="street-address" data-req-data></label>
+          </div>
+          <label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink-2)"><input type="checkbox" name="dataCertify" value="Yes" data-req-data style="width:20px;height:20px;margin-top:2px;flex:none">I certify that I am this student's parent or legal guardian. Typing my name on this form serves as my signature, dated today.</label>
         </div>
       </div>
       <div data-step="3" hidden style="display:flex;flex-direction:column;gap:16px">
@@ -84,7 +105,7 @@
     <span data-location></span>
     <span><a data-phone href="#"></a><span data-email-wrap> · <a data-email href="#"></a></span></span>
   </div>
-  <nav aria-label="Footer"><a href="index.html">Home</a><a href="status.html">Status</a><a href="ticket.html">Submit a ticket</a><a href="devices.html">Device fees</a><a href="safety.html">Acceptable use</a></nav>
+  <nav aria-label="Footer"><a href="index.html">Home</a><a href="status.html">Status</a><a href="ticket.html">Submit a ticket</a><a href="devices.html">Device fees</a><a href="recovery.html">Found a device?</a><a href="safety.html">Acceptable use</a></nav>
 </div></footer>
 </body>
 </html>

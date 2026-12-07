@@ -4,7 +4,7 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 NAV = [('home', 'Home', 'index.html'), ('status', 'Status', 'status.html'), ('help', 'Quick fixes', 'help.html'),
-       ('track', 'Track a ticket', 'track.html'), ('devices', 'Devices & fees', 'devices.html'), ('safety', 'Safety & policies', 'safety.html')]
+       ('track', 'Track a ticket', 'track.html'), ('devices', 'Devices & fees', 'devices.html'), ('recovery', 'Device recovery', 'recovery.html'), ('safety', 'Safety & policies', 'safety.html')]
 
 def icon(d):
     return f'<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{d}</svg>'
@@ -42,7 +42,7 @@ def page(key, title, desc, body):
     <span data-location></span>
     <span><a data-phone href="#"></a><span data-email-wrap> · <a data-email href="#"></a></span></span>
   </div>
-  <nav aria-label="Footer"><a href="index.html">Home</a><a href="status.html">Status</a><a href="ticket.html">Submit a ticket</a><a href="devices.html">Device fees</a><a href="safety.html">Acceptable use</a></nav>
+  <nav aria-label="Footer"><a href="index.html">Home</a><a href="status.html">Status</a><a href="ticket.html">Submit a ticket</a><a href="devices.html">Device fees</a><a href="recovery.html">Found a device?</a><a href="safety.html">Acceptable use</a></nav>
 </div></footer>
 </body>
 </html>
@@ -134,7 +134,8 @@ HELP = '''
 '''
 
 CATS = [('device', 'Chromebook / laptop'), ('damage', 'Damaged or lost device'), ('account', 'Account or password'), ('wifi', 'Wi-Fi / internet'),
-        ('print', 'Printing'), ('av', 'Display / audio'), ('app', 'Software or app'), ('other', 'Something else')]
+        ('print', 'Printing'), ('av', 'Display / audio'), ('app', 'Problem with software or an app'), ('software', 'New software request (staff)'),
+        ('data', 'Student data request (parent/guardian)'), ('other', 'Something else')]
 TICKET = '''
 <div class="page"><div class="wrap" style="max-width:1100px"><div class="layout">
   <div class="main card" style="padding:clamp(20px,4vw,36px);display:flex;flex-direction:column;gap:24px">
@@ -156,6 +157,27 @@ TICKET = '''
           <label class="field" data-if="damage" hidden>What happened?<select class="input" name="damage"><option>Dropped / cracked screen</option><option>Liquid spill</option><option>Keys or trackpad damaged</option><option>Lost</option><option>Stolen (police report needed)</option></select></label>
           <label class="field" data-if="account" hidden>Which account?<select class="input" name="account"><option>Google / district email</option><option>Clever</option><option>Qmlativ</option><option>Other system</option></select></label>
           <label class="field" data-if="room" hidden>Room or location<input class="input" name="room" placeholder="e.g. Room 112, library, gym"></label>
+        </div>
+        <div data-if="software" hidden style="display:flex;flex-direction:column;gap:16px">
+          <p style="margin:0;padding:14px 16px;border-radius:12px;background:var(--green-lt);font-size:14px;color:var(--ink-2)">New apps and websites go through student data privacy (SOPPA) review and the district approval chain before anyone uses them with students. Please don't create student accounts until it's approved.</p>
+          <div class="formgrid">
+            <label class="field">App or website name<input class="input" name="swName" data-req-software></label>
+            <label class="field">Link to the product<input class="input" name="swUrl" type="url" placeholder="https://"></label>
+            <label class="field">Grade(s) and subject<input class="input" name="swGrades" placeholder="e.g. 3rd grade math"></label>
+            <label class="field">Will students log in or enter information?<select class="input" name="swData"><option>Yes</option><option>No — teacher use only</option><option>Not sure</option></select></label>
+            <label class="field">Cost<select class="input" name="swCost"><option>Free</option><option>Paid — needs a purchase</option><option>Free trial / freemium</option><option>Not sure</option></select></label>
+          </div>
+        </div>
+        <div data-if="data" hidden style="display:flex;flex-direction:column;gap:16px">
+          <p style="margin:0;padding:14px 16px;border-radius:12px;background:var(--green-lt);font-size:14px;color:var(--ink-2)">Under Illinois SOPPA you may inspect, review, request a copy of, or ask us to correct your child's covered information held by the district, its vendors, or ISBE. We respond within 45 days. We'll contact you to verify your identity and relationship to the student before releasing anything.</p>
+          <div class="formgrid">
+            <label class="field">What would you like?<select class="input" name="dataType"><option>Inspect and review my child's information</option><option>Electronic copy (free)</option><option>Paper copy (up to $0.35/page)</option><option>Correct information that is wrong</option></select></label>
+            <label class="field">Student's full name<input class="input" name="dataStudent" data-req-data></label>
+            <label class="field">Student's school<select class="input" name="dataSchool"><option>Locust</option><option>Grant</option><option>MCMS</option></select></label>
+            <label class="field">Parent/guardian phone<input class="input" name="dataPhone" type="tel" autocomplete="tel" data-req-data></label>
+            <label class="field" style="grid-column:1/-1">Parent/guardian mailing address<input class="input" name="dataAddress" autocomplete="street-address" data-req-data></label>
+          </div>
+          <label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink-2)"><input type="checkbox" name="dataCertify" value="Yes" data-req-data style="width:20px;height:20px;margin-top:2px;flex:none">I certify that I am this student's parent or legal guardian. Typing my name on this form serves as my signature, dated today.</label>
         </div>
       </div>
       <div data-step="3" hidden style="display:flex;flex-direction:column;gap:16px">
@@ -215,7 +237,7 @@ DEVICES = '''
   <div><h1>Devices &amp; fees</h1><p class="lede">Chromebooks are district property loaned to students for learning. Take care of yours — and consider the optional yearly warranty that covers breaks.</p></div>
   <section aria-labelledby="flow"><h2 id="flow" class="eyebrow">If a device is damaged or lost</h2>
     <ol class="steps grid" style="--min:210px">
-      <li class="card"><strong>1 · Report it</strong><span>Tell a teacher or <a href="ticket.html">submit a ticket</a> — include the issue and student ID #.</span></li>
+      <li class="card"><strong>1 · Report it</strong><span>Tell a teacher or <a href="ticket.html?cat=damage">submit a ticket</a> — include the issue and student ID #. Stolen? See <a href="recovery.html">device recovery</a>.</span></li>
       <li class="card"><strong>2 · Get a loaner</strong><span>Learning continues on a loaner while we look at the device.</span></li>
       <li class="card"><strong>3 · We assess it</strong><span>Tech determines the repair and any fee from the schedule below.</span></li>
       <li class="card"><strong>4 · Repair &amp; return</strong><span>Families are told about any fee, then devices are swapped back.</span></li>
@@ -290,13 +312,62 @@ SAFETY = '''
     <h2 id="priv" class="eyebrow" style="margin:0">Student data privacy (SOPPA)</h2>
     <p style="margin:0;color:#3D4852">Every app or website used with students is reviewed before use. We only approve tools whose vendors sign a student data privacy agreement, as Illinois SOPPA requires.</p>
     <ol class="steps grid" style="--min:180px">
-      <li class="card" style="background:var(--bg);border:0"><strong>1 · Request</strong><span>Teacher submits a Digital Resource Request.</span></li>
+      <li class="card" style="background:var(--bg);border:0"><strong>1 · Request</strong><span>Staff submit a ticket: “New software request.”</span></li>
       <li class="card" style="background:var(--bg);border:0"><strong>2 · Review</strong><span>We check for a signed privacy agreement.</span></li>
       <li class="card" style="background:var(--bg);border:0"><strong>3 · Decide</strong><span>Approved, or we suggest an approved alternative.</span></li>
       <li class="card" style="background:var(--bg);border:0"><strong>4 · Roll out</strong><span>Added to devices and listed on our public app list.</span></li>
     </ol>
     <div style="background:var(--green-lt);border-radius:12px;padding:18px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between"><p style="margin:0;flex:1 1 300px;color:var(--ink-2)"><strong>See every app we use and its privacy status.</strong> Our public app list shows each approved tool and whether a data privacy agreement is in place.</p><a class="btn btn-green" data-approved-apps href="#">View approved apps</a></div>
-    <a href="https://sdpc.a4l.org/new_request.php?districtID=6372" style="font-weight:600;font-size:15px">Staff: request a new digital resource →</a>
+    <a href="ticket.html?cat=software" style="font-weight:600;font-size:15px">Staff: request new software (ticket) →</a>
+  </section>
+  <section class="card" aria-labelledby="rights" style="display:flex;flex-direction:column;gap:14px">
+    <h2 id="rights" class="eyebrow" style="margin:0">Parent &amp; guardian data rights</h2>
+    <p style="margin:0;color:#3D4852">Under the Illinois Student Online Personal Protection Act (SOPPA), you have the right to inspect, review, and correct your child's covered information maintained by the school, its vendors (operators), and the Illinois State Board of Education.</p>
+    <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:15px">
+      <li>We provide a copy within <strong>45 days</strong> of your request. Electronic copies are free; paper copies cost no more than $0.35 per page, and no one is denied a copy because they can't pay.</li>
+      <li>We'll verify your identity and relationship to the student before releasing information.</li>
+      <li>One request per student per state fiscal quarter.</li>
+      <li>If a data breach affects your child, we notify families within 30 days (60 days when a vendor is responsible).</li>
+    </ul>
+    <div><a class="btn btn-green" href="ticket.html?cat=data">Submit a student data request</a></div>
+  </section>
+</div></div>
+'''
+
+RECOVERY = '''
+<div class="page"><div class="wrap mid">
+  <div style="background:var(--rust);color:#fff;border-radius:var(--radius);padding:clamp(20px,4vw,32px);display:flex;flex-direction:column;gap:8px">
+    <p class="eyebrow" style="color:#FBE3DC;margin:0">Device recovery &amp; reporting</p>
+    <h1 style="color:#fff">This device has been reported lost or stolen</h1>
+    <p style="margin:0;color:#FBE3DC;font-size:17px">You're seeing this page because a District 165 device was flagged as lost, misplaced, or stolen. Please help us protect student and staff data by following the steps below.</p>
+  </div>
+
+  <section aria-labelledby="found"><h2 id="found" style="font-size:24px;margin-bottom:6px">If you found this device</h2>
+    <p style="margin:0 0 16px;color:var(--ink-3)">Thank you for helping protect our district's technology. Please return it using one of these options:</p>
+    <div class="grid" style="--min:260px">
+      <div class="card"><h3>1 · Any school office</h3><p>Bring it to the main office at Locust, Grant, or MCMS. Staff will verify the device and handle the return.</p></div>
+      <div class="card"><h3>2 · District Office</h3><p>Marengo Union Elementary CSD #165<br>816 E. Grant Hwy, Marengo, IL 60152<br><a href="tel:+18155688323">(815) 568-8323</a></p></div>
+      <div class="card"><h3>3 · We'll pick it up</h3><p>Can't drop it off? Email <a href="mailto:tickets@marengo165.incidentiq.com?subject=Found%20device%20pickup">tickets@marengo165.incidentiq.com</a> or call the District Office and ask for Technology — Device Recovery.</p></div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="stolen" style="display:flex;flex-direction:column;gap:12px">
+    <h2 id="stolen" style="font-size:22px">If you're the assigned user and it was stolen</h2>
+    <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px">
+      <li>Report the theft to local law enforcement.</li>
+      <li>Give them the device's serial number or asset tag.</li>
+      <li>Notify the Technology Department right away so we can secure the device.</li>
+    </ol>
+    <div><a class="btn btn-green" href="ticket.html?cat=damage">Report a lost or stolen device</a></div>
+  </section>
+
+  <section class="banner dark col" aria-labelledby="notice">
+    <h2 id="notice" style="color:#fff;font-size:20px">Important notice</h2>
+    <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;color:#D5DCE2">
+      <li>This device may be remotely locked, disabled, or wiped to protect student and staff information.</li>
+      <li>Attempts to access district accounts or bypass security controls are logged and monitored.</li>
+      <li>Unauthorized possession or tampering may be subject to district policy and applicable laws.</li>
+    </ul>
   </section>
 </div></div>
 '''
@@ -307,6 +378,7 @@ PAGES = [('index.html', 'home', 'Home', 'District 165 Technology — who we are,
          ('ticket.html', 'ticket', 'Submit a ticket', 'Send a support request to D165 Technology.', TICKET),
          ('track.html', 'track', 'Track a ticket', 'Check the status of your technology support tickets.', TRACK),
          ('devices.html', 'devices', 'Devices & fees', 'Chromebook care, loaners, and repair fees.', DEVICES),
+         ('recovery.html', 'recovery', 'Device recovery & reporting', 'Found a District 165 device, or need to report one lost or stolen.', RECOVERY),
          ('safety.html', 'safety', 'Safety & policies', 'Acceptable use, monitoring, phishing, and student data privacy.', SAFETY)]
 
 for fn, key, title, desc, body in PAGES:
