@@ -15,7 +15,7 @@
       if (Math.abs(h - lastH) > 2) { lastH = h; window.parent.postMessage({ d165it: 'height', height: h, page: location.pathname }, '*'); }
     };
     if (window.ResizeObserver) new ResizeObserver(sendH).observe(document.body);
-    window.addEventListener('load', sendH);
+    window.addEventListener('load', function () { sendH(); window.parent.postMessage({ d165it: 'nav', page: location.pathname }, '*'); });
     setInterval(sendH, 1000);
     // Links to other site pages open at top of the parent page
     document.addEventListener('click', function (e) {
