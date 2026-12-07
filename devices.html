@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devices & fees · D165.IT — District 165 Technology</title>
+<meta name="description" content="Chromebook care, loaners, and repair fees.">
+<link rel="icon" href="assets/district-logo.png">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/config.js"></script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><div class="wrap"><strong>MARENGO UNION ELEMENTARY CSD #165</strong><span class="office" data-office></span></div></div>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="D165.IT home"><img src="assets/d165-it-logo-reverse.png" alt="D165.IT" width="77" height="36"></a>
+  <nav class="navlinks" aria-label="Technology"><a href="index.html">Home</a><a href="status.html">Status</a><a href="help.html">Quick fixes</a><a href="track.html">Track a ticket</a><a href="devices.html" aria-current="page">Devices & fees</a><a href="safety.html">Safety & policies</a></nav>
+  <a class="btn btn-mint navcta" href="ticket.html">Submit a ticket</a>
+</div></header>
+<div class="alert" data-alert hidden role="region" aria-label="Alert"><div class="wrap"><p></p><button type="button" aria-label="Dismiss alert">×</button></div></div>
+<main id="main">
+
+<div class="page"><div class="wrap mid">
+  <div><h1>Devices &amp; fees</h1><p class="lede">Chromebooks are district property loaned to students for learning. Take care of yours — and consider the optional yearly warranty that covers breaks.</p></div>
+  <section aria-labelledby="flow"><h2 id="flow" class="eyebrow">If a device is damaged or lost</h2>
+    <ol class="steps grid" style="--min:210px">
+      <li class="card"><strong>1 · Report it</strong><span>Tell a teacher or <a href="ticket.html">submit a ticket</a> — include the issue and student ID #.</span></li>
+      <li class="card"><strong>2 · Get a loaner</strong><span>Learning continues on a loaner while we look at the device.</span></li>
+      <li class="card"><strong>3 · We assess it</strong><span>Tech determines the repair and any fee from the schedule below.</span></li>
+      <li class="card"><strong>4 · Repair &amp; return</strong><span>Families are told about any fee, then devices are swapped back.</span></li>
+    </ol>
+  </section>
+  <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+    <section class="card" aria-labelledby="fees" style="flex:1 1 380px;display:flex;flex-direction:column;gap:14px"><h2 id="fees" class="eyebrow" style="margin:0">Charges without warranty</h2>
+      <table class="fees"><tbody>
+        <tr><td>Broken screen</td><td data-fee="screen"></td></tr>
+        <tr><td>Lost or broken charger</td><td data-fee="charger"></td></tr>
+        <tr><td>Full replacement</td><td data-fee="device"></td></tr>
+      </tbody></table>
+      <div style="background:var(--green-lt);border-radius:12px;padding:16px 18px">
+        <strong style="color:var(--green-dk)">Optional warranty — <span data-fee="warranty"></span> per school year</strong>
+        <p style="margin:6px 0 0;font-size:15px;color:var(--ink-2)">Covers breaks and <strong>one</strong> laptop replacement per school year.</p>
+      </div>
+      <p data-fee-note style="margin:0;font-size:14px;color:var(--ink-4)">Questions or payment plans: call the Technology office.</p>
+    </section>
+    <section class="est" data-estimator aria-labelledby="est" style="flex:1 1 380px"><h2 id="est" class="eyebrow" style="color:var(--mint);margin:0">Fee estimator</h2>
+      <label class="field">What happened?<select class="input" name="part"><option value="screen">Broken screen</option><option value="charger">Lost or broken charger</option><option value="device">Lost or destroyed Chromebook</option></select></label>
+      <label class="field">Do you have the warranty this year?<select class="input" name="cause"><option value="none">No warranty</option><option value="first">Yes — first claim this year</option><option value="used">Yes — already used our one replacement</option></select></label>
+      <div class="out" role="status"><span style="font-size:13px;color:#B9C4CD">Estimated cost</span><span class="amt" data-est-out></span><span data-est-sub style="font-size:13px;color:#B9C4CD">Final amount set after our assessment.</span></div>
+    </section>
+  </div>
+  <section aria-labelledby="care"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px"><h2 id="care" class="eyebrow" style="margin:0">Taking care of your Chromebook</h2><a data-care-flyer href="#" style="font-weight:600;font-size:15px">Download the care flyer (PDF)</a></div>
+    <div class="grid" style="--min:220px">
+      <div class="card"><h3>Keep it safe</h3><p>Handle with care, keep it in the provided case, never leave it on the ground, and lock it (Search + L) when you step away.</p></div>
+      <div class="card"><h3>Keep it clean</h3><p>No food or drink. Wipe with a soft, dry cloth — no liquids or sprays.</p></div>
+      <div class="card"><h3>Charge it properly</h3><p>Charge nightly with the school-issued charger. Don't twist or yank the cord.</p></div>
+      <div class="card"><h3>Avoid damage</h3><p>Don't close it on paper or pencils, don't slam it shut, and don't eat or drink next to it.</p></div>
+    </div>
+  </section>
+</div></div>
+
+</main>
+<footer class="foot"><div class="wrap">
+  <div style="display:flex;flex-direction:column;gap:4px">
+    <strong style="color:#fff">D165 Technology Department</strong>
+    <span data-location></span>
+    <span><a data-phone href="#"></a><span data-email-wrap> · <a data-email href="#"></a></span></span>
+  </div>
+  <nav aria-label="Footer"><a href="index.html">Home</a><a href="status.html">Status</a><a href="ticket.html">Submit a ticket</a><a href="devices.html">Device fees</a><a href="safety.html">Acceptable use</a></nav>
+</div></footer>
+</body>
+</html>

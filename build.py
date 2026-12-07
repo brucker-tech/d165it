@@ -1,0 +1,315 @@
+#!/usr/bin/env python3
+"""Builds the D165.IT pages from one shared template. Run: python3 build.py"""
+import os
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+NAV = [('home', 'Home', 'index.html'), ('status', 'Status', 'status.html'), ('help', 'Quick fixes', 'help.html'),
+       ('track', 'Track a ticket', 'track.html'), ('devices', 'Devices & fees', 'devices.html'), ('safety', 'Safety & policies', 'safety.html')]
+
+def icon(d):
+    return f'<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{d}</svg>'
+
+def page(key, title, desc, body):
+    cur = ' aria-current="page"'
+    links = ''.join(f'<a href="{h}"{cur if k == key else ""}>{l}</a>' for k, l, h in NAV)
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} · D165.IT — District 165 Technology</title>
+<meta name="description" content="{desc}">
+<link rel="icon" href="assets/district-logo.png">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/config.js"></script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><div class="wrap"><strong>MARENGO UNION ELEMENTARY CSD #165</strong><span class="office" data-office></span></div></div>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="D165.IT home"><img src="assets/d165-it-logo-reverse.png" alt="D165.IT" width="77" height="36"></a>
+  <nav class="navlinks" aria-label="Technology">{links}</nav>
+  <a class="btn btn-mint navcta" href="ticket.html">Submit a ticket</a>
+</div></header>
+<div class="alert" data-alert hidden role="region" aria-label="Alert"><div class="wrap"><p></p><button type="button" aria-label="Dismiss alert">×</button></div></div>
+<main id="main">
+{body}
+</main>
+<footer class="foot"><div class="wrap">
+  <div style="display:flex;flex-direction:column;gap:4px">
+    <strong style="color:#fff">D165 Technology Department</strong>
+    <span data-location></span>
+    <span><a data-phone href="#"></a><span data-email-wrap> · <a data-email href="#"></a></span></span>
+  </div>
+  <nav aria-label="Footer"><a href="index.html">Home</a><a href="status.html">Status</a><a href="ticket.html">Submit a ticket</a><a href="devices.html">Device fees</a><a href="safety.html">Acceptable use</a></nav>
+</div></footer>
+</body>
+</html>
+'''
+
+HOME = f'''
+<section class="hero"><div class="wrap">
+  <img src="assets/d165-it-logo-reverse.png" alt="D165.IT — District 165 Technology" width="440" height="206" style="width:440px;max-width:86%">
+  <h1>The team behind every device, network, and login in District 165</h1>
+  <p>We keep technology safe, reliable, and ready for learning — so students can focus on school and staff can focus on teaching.</p>
+  <a class="pill" href="status.html" data-status-pill></a>
+</div></section>
+
+<section class="wrap tiles" aria-label="What do you need?">
+  <div class="grid" style="--min:300px">
+    <a class="tile primary" href="ticket.html"><span class="ic">{icon('<path d="M12 5v14M5 12h14"/>')}</span><span class="tt">Submit a ticket</span><span class="td">Something broken or not working? Tell us here.</span></a>
+    <a class="tile" href="status.html"><span class="ic" style="color:var(--green)">{icon('<path d="M3 12h4l3-8 4 16 3-8h4"/>')}</span><span class="tt">System status</span><span class="td">Is it just me? Check status for every building.</span></a>
+    <a class="tile" href="help.html"><span class="ic" style="color:var(--green)">{icon('<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01"/>')}</span><span class="tt">Quick fixes</span><span class="td">Passwords, Wi-Fi, charging, printing — fix it in minutes.</span></a>
+    <a class="tile" href="track.html"><span class="ic" style="color:var(--green)">{icon('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>')}</span><span class="tt">Track a ticket</span><span class="td">See where your request is and add details.</span></a>
+    <a class="tile" href="devices.html"><span class="ic" style="color:var(--green)">{icon('<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/>')}</span><span class="tt">Devices &amp; fees</span><span class="td">Chromebook care, loaners, and repair costs.</span></a>
+    <a class="tile" href="safety.html"><span class="ic" style="color:var(--green)">{icon('<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/>')}</span><span class="tt">Safety &amp; policies</span><span class="td">Acceptable use, what we monitor, reporting phishing.</span></a>
+  </div>
+</section>
+
+<section class="wrap" style="padding-top:64px"><div class="split">
+  <div><p class="eyebrow">Who we are</p><h2 style="font-size:clamp(26px,3.2vw,32px)">A small team with a district-wide mission</h2></div>
+  <p>The D165 Technology Department empowers students, staff, and our community through reliable, innovative technology. We maintain a secure, efficient network and a safe digital environment that prepares students to be responsible, skilled digital citizens — building a foundation where every student is ready to succeed in a digital world.</p>
+</div></section>
+
+<section class="wrap" style="padding-top:48px">
+  <h2 class="eyebrow">Who we serve</h2>
+  <div class="grid" style="--min:250px">
+    <div class="card"><h3>Students, PK–8</h3><p>Chromebooks, class apps, and safe, filtered internet at Locust, Grant, and MCMS.</p></div>
+    <div class="card"><h3>Teachers &amp; staff</h3><p>Laptops, displays, accounts, and the systems behind instruction.</p></div>
+    <div class="card"><h3>Families</h3><p>Help with student accounts and devices, and clear answers on fees and use.</p></div>
+    <div class="card"><h3>District operations</h3><p>Network, phones, and building safety systems on every campus.</p></div>
+  </div>
+</section>
+
+<section class="wrap" style="padding:48px 20px 72px">
+  <h2 class="eyebrow">What we do</h2>
+  <div class="grid" style="--min:320px">
+    <div class="card"><h3>Devices &amp; 1:1 Chromebooks</h3><p>Setup, repair, loaners, and recycling for every student and staff device.</p></div>
+    <div class="card"><h3>Network &amp; Wi-Fi</h3><p>Wired and wireless networks and internet in every building.</p></div>
+    <div class="card"><h3>Cybersecurity</h3><p>Layered protection for district systems, accounts, and data.</p></div>
+    <div class="card"><h3>Accounts &amp; access</h3><p>Google Workspace, single sign-on, and access to district systems.</p></div>
+    <div class="card"><h3>Student data privacy</h3><p>Every app reviewed and covered by a SOPPA data privacy agreement.</p></div>
+    <div class="card"><h3>Classroom &amp; building systems</h3><p>Displays, printing, PA and phones, and security cameras.</p></div>
+  </div>
+</section>
+'''
+
+STATUS = '''
+<div class="page"><div class="wrap mid">
+  <div class="statushead" data-status-head><span class="dot"></span><div><h1>Checking…</h1><span data-updated style="font-size:14px;color:var(--ink-3)"></span></div></div>
+  <section aria-labelledby="svc"><h2 id="svc" class="eyebrow">Services</h2><div class="list" data-services></div></section>
+  <section data-metrics aria-labelledby="met"><h2 id="met" class="eyebrow">Support at a glance</h2><div class="grid" style="--min:200px"></div></section>
+  <section data-maint aria-labelledby="mt"><h2 id="mt" class="eyebrow">Upcoming maintenance</h2><div class="stack" style="display:flex;flex-direction:column;gap:10px"></div></section>
+  <div class="banner dark"><p>Everything shows green but something still isn't working for you?</p><a class="btn btn-mint" href="ticket.html">Submit a ticket</a></div>
+</div></div>
+'''
+
+FIXES = [
+  ('password login account locked google', 'I forgot my password', '<p style="margin:0">Students: ask your teacher — they can reset it in class.<br>Staff: use <a data-pw-reset href="#">the password reset page</a>, or submit a ticket under “Account or password.”</p>'),
+  ('chromebook power charge battery dead', "My Chromebook won't turn on or charge", '<ol><li>Plug in the charger for 15 minutes and check that the light comes on.</li><li>Hold Refresh + Power for 10 seconds.</li><li>Still dead? <a href="ticket.html">Submit a ticket</a> with the asset tag.</li></ol>'),
+  ('wifi wireless internet network connect', "I can't connect to Wi-Fi", '<ol><li>Turn Wi-Fi off and back on.</li><li>Forget the network and reconnect.</li><li>Check <a href="status.html">System status</a> — if your building shows an issue, we are already on it.</li></ol>'),
+  ('print printer printing release', 'My print job won’t come out', '<ol><li>Make sure you picked the right printer.</li><li>Sign in at the printer to release your job.</li><li>Check <a href="status.html">System status</a> for printing issues before submitting a ticket.</li></ol>'),
+  ('clever app login sso badge', 'Clever or a class app won’t load', '<ol><li>Sign out of Chrome and sign back in with your district account.</li><li>Try your Clever badge or QR code if your teacher gave you one.</li><li>Ask your teacher if the whole class is affected.</li></ol>'),
+  ('projector display tv sound audio hdmi screen', 'The classroom display or sound isn’t working', '<ol><li>Check the display is on and set to the right input.</li><li>Reseat the HDMI or USB-C cable.</li><li><a href="ticket.html">Submit a ticket</a> with your room number.</li></ol>'),
+]
+HELP = '''
+<div class="page"><div class="wrap narrow">
+  <div><h1>Quick fixes</h1><p class="lede">Most common problems can be solved in a couple of minutes. Try these before submitting a ticket.</p></div>
+  <label class="field">Search for your problem<input class="input" type="search" data-fix-search placeholder="e.g. password, wifi, charge, print" autocomplete="off"></label>
+  <p data-fix-none hidden style="margin:0;color:var(--ink-3)">No quick fix matches “<q></q>”. <a href="ticket.html">Submit a ticket</a> and we'll take a look.</p>
+  <div style="display:flex;flex-direction:column;gap:10px">
+''' + ''.join(f'    <details class="fix" data-keys="{k}"{" open" if i == 0 else ""}><summary>{t}</summary><div class="body">{b}</div></details>\n' for i, (k, t, b) in enumerate(FIXES)) + '''  </div>
+  <div class="banner green"><div style="flex:1 1 260px"><h2 style="color:#fff;font-size:20px">Still stuck?</h2><p style="color:#E3F4E5;margin-top:4px">Send it to the Technology team and we'll take it from here.</p></div><a class="btn btn-white" href="ticket.html">Submit a ticket</a></div>
+  <section aria-labelledby="how">
+    <h2 id="how" style="font-size:22px;margin-bottom:14px">What happens after you submit</h2>
+    <ol class="steps grid" style="--min:180px">
+      <li class="card"><strong>1 · Received</strong><span>You get an email confirming your ticket.</span></li>
+      <li class="card"><strong>2 · Triaged</strong><span>Classroom and building outages go first.</span></li>
+      <li class="card"><strong>3 · Assigned</strong><span>A tech reaches out or visits your room.</span></li>
+      <li class="card"><strong>4 · Resolved</strong><span>Reply to the email if it's not fixed.</span></li>
+    </ol>
+  </section>
+</div></div>
+'''
+
+CATS = [('device', 'Chromebook / laptop'), ('damage', 'Damaged or lost device'), ('account', 'Account or password'), ('wifi', 'Wi-Fi / internet'),
+        ('print', 'Printing'), ('av', 'Display / audio'), ('app', 'Software or app'), ('other', 'Something else')]
+TICKET = '''
+<div class="page"><div class="wrap" style="max-width:1100px"><div class="layout">
+  <div class="main card" style="padding:clamp(20px,4vw,36px);display:flex;flex-direction:column;gap:24px">
+    <div><h1 style="font-size:clamp(26px,4vw,34px)">Submit a ticket</h1><p class="lede" style="font-size:16px">Three quick steps. When you finish, your email app opens with the ticket filled in — press Send and it lands in our ticket system.</p></div>
+    <form data-ticket novalidate style="display:flex;flex-direction:column;gap:20px">
+      <div style="display:flex;flex-direction:column;gap:8px"><div class="progress" aria-hidden="true"><span></span><span></span><span></span></div><span data-step-label aria-live="polite" style="font-size:13px;font-weight:600;color:var(--ink-4)"></span></div>
+      <div data-step="1" class="formgrid">
+        <label class="field">Your name<input class="input" name="name" required autocomplete="name"></label>
+        <label class="field">Email<input class="input" name="email" type="email" required autocomplete="email"></label>
+        <label class="field">I am a<select class="input" name="role"><option value="Staff">Staff member</option><option value="Student">Student</option><option value="parent">Parent / guardian</option></select></label>
+        <label class="field">Building<select class="input" name="building"><option>Locust</option><option>Grant</option><option>MCMS</option><option>District Office</option></select></label>
+        <label class="field" data-if="parent" hidden>Student's name and grade<input class="input" name="student" placeholder="e.g. Jordan Smith, 4th grade"></label>
+        <label class="field" data-if="studentid" hidden>Student ID #<input class="input" name="studentId" inputmode="numeric" placeholder="Student ID number"></label>
+      </div>
+      <div data-step="2" hidden style="display:flex;flex-direction:column;gap:16px">
+        <fieldset><legend>What's this about?</legend><div class="chips">''' + ''.join(f'<button type="button" class="chip" data-cat="{k}" aria-pressed="false">{l}</button>' for k, l in CATS) + '''</div></fieldset>
+        <div class="formgrid">
+          <label class="field" data-if="tag">Device asset tag<input class="input" name="asset" placeholder="Sticker on the bottom of the device"></label>
+          <label class="field" data-if="damage" hidden>What happened?<select class="input" name="damage"><option>Dropped / cracked screen</option><option>Liquid spill</option><option>Keys or trackpad damaged</option><option>Lost</option><option>Stolen (police report needed)</option></select></label>
+          <label class="field" data-if="account" hidden>Which account?<select class="input" name="account"><option>Google / district email</option><option>Clever</option><option>Qmlativ</option><option>Other system</option></select></label>
+          <label class="field" data-if="room" hidden>Room or location<input class="input" name="room" placeholder="e.g. Room 112, library, gym"></label>
+        </div>
+      </div>
+      <div data-step="3" hidden style="display:flex;flex-direction:column;gap:16px">
+        <fieldset><legend>How urgent is it?</legend><div class="chips" style="grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr))">
+          <button type="button" class="chip u-low" data-urg="low" aria-pressed="false">Low<small>When you can</small></button>
+          <button type="button" class="chip u-normal" data-urg="normal" aria-pressed="false">Normal<small>Affecting my work</small></button>
+          <button type="button" class="chip u-high" data-urg="high" aria-pressed="false">High<small>A class or building can't work</small></button>
+        </div></fieldset>
+        <label class="field">Describe the issue<textarea class="input" name="description" rows="5" required maxlength="1000"></textarea><span style="font-weight:400;font-size:13px;color:var(--ink-4);text-align:right"><span data-count>0</span> / 1000</span></label>
+      </div>
+      <p class="error" data-error hidden role="alert"></p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px"><button type="button" class="btn btn-outline" data-back hidden>← Back</button><button type="submit" class="btn btn-green" data-next style="margin-left:auto">Next →</button></div>
+    </form>
+    <div class="done" data-done hidden role="status">
+      <h2 style="color:var(--green-dk);font-size:24px">Ticket sent</h2>
+      <p data-done-msg style="margin:10px 0">It's in the <strong data-done-queue></strong> queue. You'll get an email confirmation from the Technology team.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn btn-green" href="track.html">Track my tickets</a><button type="button" class="btn btn-outline" data-again>Submit another</button></div>
+    </div>
+  </div>
+  <aside aria-label="Where your ticket goes">
+    <div class="routing">
+      <p class="k">WHERE THIS GOES</p>
+      <p>Team: <strong data-queue></strong></p>
+      <p>Priority: <span class="prio" data-prio></span></p>
+      <p data-sla-row hidden>Target first response: <strong data-sla></strong></p>
+      <p data-office-note style="font-size:13px;color:#93A1AD;margin:0"></p>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;gap:8px">
+      <strong style="color:var(--ink)">Before you submit</strong>
+      <a href="status.html" style="font-weight:600">Check system status →</a>
+      <a href="help.html" style="font-weight:600">Try a quick fix →</a>
+      <p style="margin:4px 0 0;font-size:14px;color:var(--ink-4)">Whole classroom or building down? Call <a data-phone href="#"></a>.</p>
+    </div>
+  </aside>
+</div></div></div>
+'''
+
+TRACK = '''
+<div class="page"><div class="wrap" style="max-width:760px">
+  <div><h1>Track a ticket</h1><p class="lede">Your tickets live in Incident IQ. Sign in with your district Google account to see every request, its status, and the technician's notes.</p></div>
+  <a class="btn btn-green" data-portal href="#" style="align-self:flex-start">Open my tickets in Incident IQ</a>
+  <section class="card" aria-labelledby="st">
+    <h2 id="st" style="font-size:20px;margin-bottom:16px">What each status means</h2>
+    <ol class="steps" style="display:flex;flex-direction:column;gap:16px">
+      <li><strong>Received</strong><span>We have your request and sent you a confirmation email.</span></li>
+      <li><strong>Assigned</strong><span>A technician owns it and will reach out or visit.</span></li>
+      <li><strong>In progress</strong><span>We're working on it — parts or a loaner may be involved.</span></li>
+      <li><strong>Resolved</strong><span>Fixed. Reply to the email within a few days if it isn't.</span></li>
+    </ol>
+  </section>
+  <p style="margin:0;color:var(--ink-3)">Parents and students without a district login: reply to your confirmation email or call <a data-phone href="#"></a>.</p>
+</div></div>
+'''
+
+DEVICES = '''
+<div class="page"><div class="wrap mid">
+  <div><h1>Devices &amp; fees</h1><p class="lede">Chromebooks are district property loaned to students for learning. Take care of yours — and consider the optional yearly warranty that covers breaks.</p></div>
+  <section aria-labelledby="flow"><h2 id="flow" class="eyebrow">If a device is damaged or lost</h2>
+    <ol class="steps grid" style="--min:210px">
+      <li class="card"><strong>1 · Report it</strong><span>Tell a teacher or <a href="ticket.html">submit a ticket</a> — include the issue and student ID #.</span></li>
+      <li class="card"><strong>2 · Get a loaner</strong><span>Learning continues on a loaner while we look at the device.</span></li>
+      <li class="card"><strong>3 · We assess it</strong><span>Tech determines the repair and any fee from the schedule below.</span></li>
+      <li class="card"><strong>4 · Repair &amp; return</strong><span>Families are told about any fee, then devices are swapped back.</span></li>
+    </ol>
+  </section>
+  <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+    <section class="card" aria-labelledby="fees" style="flex:1 1 380px;display:flex;flex-direction:column;gap:14px"><h2 id="fees" class="eyebrow" style="margin:0">Charges without warranty</h2>
+      <table class="fees"><tbody>
+        <tr><td>Broken screen</td><td data-fee="screen"></td></tr>
+        <tr><td>Lost or broken charger</td><td data-fee="charger"></td></tr>
+        <tr><td>Full replacement</td><td data-fee="device"></td></tr>
+      </tbody></table>
+      <div style="background:var(--green-lt);border-radius:12px;padding:16px 18px">
+        <strong style="color:var(--green-dk)">Optional warranty — <span data-fee="warranty"></span> per school year</strong>
+        <p style="margin:6px 0 0;font-size:15px;color:var(--ink-2)">Covers breaks and <strong>one</strong> laptop replacement per school year.</p>
+      </div>
+      <p data-fee-note style="margin:0;font-size:14px;color:var(--ink-4)">Questions or payment plans: call the Technology office.</p>
+    </section>
+    <section class="est" data-estimator aria-labelledby="est" style="flex:1 1 380px"><h2 id="est" class="eyebrow" style="color:var(--mint);margin:0">Fee estimator</h2>
+      <label class="field">What happened?<select class="input" name="part"><option value="screen">Broken screen</option><option value="charger">Lost or broken charger</option><option value="device">Lost or destroyed Chromebook</option></select></label>
+      <label class="field">Do you have the warranty this year?<select class="input" name="cause"><option value="none">No warranty</option><option value="first">Yes — first claim this year</option><option value="used">Yes — already used our one replacement</option></select></label>
+      <div class="out" role="status"><span style="font-size:13px;color:#B9C4CD">Estimated cost</span><span class="amt" data-est-out></span><span data-est-sub style="font-size:13px;color:#B9C4CD">Final amount set after our assessment.</span></div>
+    </section>
+  </div>
+  <section aria-labelledby="care"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px"><h2 id="care" class="eyebrow" style="margin:0">Taking care of your Chromebook</h2><a data-care-flyer href="#" style="font-weight:600;font-size:15px">Download the care flyer (PDF)</a></div>
+    <div class="grid" style="--min:220px">
+      <div class="card"><h3>Keep it safe</h3><p>Handle with care, keep it in the provided case, never leave it on the ground, and lock it (Search + L) when you step away.</p></div>
+      <div class="card"><h3>Keep it clean</h3><p>No food or drink. Wipe with a soft, dry cloth — no liquids or sprays.</p></div>
+      <div class="card"><h3>Charge it properly</h3><p>Charge nightly with the school-issued charger. Don't twist or yank the cord.</p></div>
+      <div class="card"><h3>Avoid damage</h3><p>Don't close it on paper or pencils, don't slam it shut, and don't eat or drink next to it.</p></div>
+    </div>
+  </section>
+</div></div>
+'''
+
+SAFETY = '''
+<div class="page"><div class="wrap mid">
+  <div><h1>Safety &amp; policies</h1><p class="lede">How we keep students, staff, and district data safe — and what we expect from everyone who uses district technology.</p></div>
+  <section class="card" aria-labelledby="aup" style="padding:clamp(20px,4vw,32px);display:flex;flex-direction:column;gap:16px">
+    <h2 id="aup" class="eyebrow" style="margin:0">Acceptable use — the short version</h2>
+    <p style="margin:0;color:#3D4852">Every student's family signs the Acceptable Use Policy each year — it's required on file for every child, at every grade. Students agree to:</p>
+    <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px">
+      <li>Never cyberbully, harass, or stalk others, and always use respectful language.</li>
+      <li>Follow their teacher's rules for going online and use the internet safely.</li>
+      <li>Never damage or alter a device, or add, remove, or change software.</li>
+      <li>Never share personal information — theirs or anyone else's — online.</li>
+      <li>Not buy anything, gamble, or accept free offers on the internet.</li>
+      <li>Tell a teacher about anything that makes them uncomfortable, and never meet someone they "met" online.</li>
+    </ul>
+    <div class="grid" style="--min:260px">
+      <div style="background:var(--bg);border-radius:12px;padding:16px"><h3 style="font-size:16px;margin-bottom:4px">Web filter safety</h3><p style="margin:0;font-size:14px;color:var(--ink-3)">The district monitors and filters web traffic for all users. No filter is perfect, so families also set internet safety standards at home.</p></div>
+      <div style="background:var(--bg);border-radius:12px;padding:16px"><h3 style="font-size:16px;margin-bottom:4px">Google accounts</h3><p style="margin:0;font-size:14px;color:var(--ink-3)">Every student gets a Google account for Classroom and Drive. Grades 4–8 also get Gmail, limited to internal marengo165.org addresses for safety.</p></div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><a class="btn btn-green" data-aup-link href="#">Download the 2026–2027 AUP form (PDF)</a><span data-aup-meta style="font-size:14px;color:var(--ink-4)"></span></div>
+  </section>
+  <section aria-labelledby="mon"><h2 id="mon" class="eyebrow">What we monitor</h2>
+    <div class="grid" style="--min:280px">
+      <div class="card"><h3>Network health</h3><p>Uptime, Wi-Fi coverage, and internet performance in every building.</p></div>
+      <div class="card"><h3>Web content filtering</h3><p>Filtering on district devices, at school and at home, as required by CIPA.</p></div>
+      <div class="card"><h3>Device security</h3><p>Threat protection, updates, and management on district devices.</p></div>
+      <div class="card"><h3>Account security</h3><p>Unusual sign-ins, phishing, and compromised accounts.</p></div>
+      <div class="card"><h3>Apps &amp; student data</h3><p>Which apps are in use and whether a privacy agreement covers each one.</p></div>
+      <div class="card"><h3>Building safety systems</h3><p>Cameras, PA, and phones that support emergency response.</p></div>
+    </div>
+  </section>
+  <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:stretch">
+    <section class="banner rust col" aria-labelledby="ph" style="flex:1 1 340px"><h2 id="ph" style="color:#fff;font-size:22px">Got a suspicious email?</h2><p style="color:#FBE3DC">Don't click links or open attachments. Forward it to Tech using the button below, then delete it — we'll check whether others got it too.</p><a class="btn btn-white" data-security-email href="#" style="color:#7A2F1D">Report phishing</a></section>
+    <section class="banner dark col" aria-live="polite" style="flex:1 1 340px"><h2 data-tip-num style="color:var(--mint);font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-family:Inter,sans-serif"></h2><p data-tip style="font-size:17px"></p><button type="button" class="btn btn-outline" data-tip-next style="background:transparent;color:#fff;border-color:#4C5D6C">Next tip →</button>
+      <ul data-tips hidden><li>Real district messages never ask for your password. If an email asks you to "verify" your account, report it.</li><li>Lock your Chromebook (Search + L) whenever you step away from it.</li><li>Check the sender's address, not just the name. Look-alike domains are a common trick.</li><li>Use a different password for your district account than for anything personal.</li><li>Not sure about a link? Hover over it to see where it really goes before you click.</li></ul></section>
+  </div>
+  <section class="card" aria-labelledby="priv" style="display:flex;flex-direction:column;gap:14px">
+    <h2 id="priv" class="eyebrow" style="margin:0">Student data privacy (SOPPA)</h2>
+    <p style="margin:0;color:#3D4852">Every app or website used with students is reviewed before use. We only approve tools whose vendors sign a student data privacy agreement, as Illinois SOPPA requires.</p>
+    <ol class="steps grid" style="--min:180px">
+      <li class="card" style="background:var(--bg);border:0"><strong>1 · Request</strong><span>Teacher submits a Digital Resource Request.</span></li>
+      <li class="card" style="background:var(--bg);border:0"><strong>2 · Review</strong><span>We check for a signed privacy agreement.</span></li>
+      <li class="card" style="background:var(--bg);border:0"><strong>3 · Decide</strong><span>Approved, or we suggest an approved alternative.</span></li>
+      <li class="card" style="background:var(--bg);border:0"><strong>4 · Roll out</strong><span>Added to devices and listed on our public app list.</span></li>
+    </ol>
+    <div style="background:var(--green-lt);border-radius:12px;padding:18px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between"><p style="margin:0;flex:1 1 300px;color:var(--ink-2)"><strong>See every app we use and its privacy status.</strong> Our public app list shows each approved tool and whether a data privacy agreement is in place.</p><a class="btn btn-green" data-approved-apps href="#">View approved apps</a></div>
+    <a href="https://sdpc.a4l.org/new_request.php?districtID=6372" style="font-weight:600;font-size:15px">Staff: request a new digital resource →</a>
+  </section>
+</div></div>
+'''
+
+PAGES = [('index.html', 'home', 'Home', 'District 165 Technology — who we are, what we do, and how to get help.', HOME),
+         ('status.html', 'status', 'System status', 'Status of District 165 technology services.', STATUS),
+         ('help.html', 'help', 'Quick fixes', 'Fixes for common technology problems.', HELP),
+         ('ticket.html', 'ticket', 'Submit a ticket', 'Send a support request to D165 Technology.', TICKET),
+         ('track.html', 'track', 'Track a ticket', 'Check the status of your technology support tickets.', TRACK),
+         ('devices.html', 'devices', 'Devices & fees', 'Chromebook care, loaners, and repair fees.', DEVICES),
+         ('safety.html', 'safety', 'Safety & policies', 'Acceptable use, monitoring, phishing, and student data privacy.', SAFETY)]
+
+for fn, key, title, desc, body in PAGES:
+    with open(os.path.join(HERE, fn), 'w') as f:
+        f.write(page(key, title, desc, body))
+print('built', len(PAGES), 'pages')

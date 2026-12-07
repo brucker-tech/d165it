@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Submit a ticket · D165.IT — District 165 Technology</title>
+<meta name="description" content="Send a support request to D165 Technology.">
+<link rel="icon" href="assets/district-logo.png">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/config.js"></script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><div class="wrap"><strong>MARENGO UNION ELEMENTARY CSD #165</strong><span class="office" data-office></span></div></div>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="D165.IT home"><img src="assets/d165-it-logo-reverse.png" alt="D165.IT" width="77" height="36"></a>
+  <nav class="navlinks" aria-label="Technology"><a href="index.html">Home</a><a href="status.html">Status</a><a href="help.html">Quick fixes</a><a href="track.html">Track a ticket</a><a href="devices.html">Devices & fees</a><a href="safety.html">Safety & policies</a></nav>
+  <a class="btn btn-mint navcta" href="ticket.html">Submit a ticket</a>
+</div></header>
+<div class="alert" data-alert hidden role="region" aria-label="Alert"><div class="wrap"><p></p><button type="button" aria-label="Dismiss alert">×</button></div></div>
+<main id="main">
+
+<div class="page"><div class="wrap" style="max-width:1100px"><div class="layout">
+  <div class="main card" style="padding:clamp(20px,4vw,36px);display:flex;flex-direction:column;gap:24px">
+    <div><h1 style="font-size:clamp(26px,4vw,34px)">Submit a ticket</h1><p class="lede" style="font-size:16px">Three quick steps. When you finish, your email app opens with the ticket filled in — press Send and it lands in our ticket system.</p></div>
+    <form data-ticket novalidate style="display:flex;flex-direction:column;gap:20px">
+      <div style="display:flex;flex-direction:column;gap:8px"><div class="progress" aria-hidden="true"><span></span><span></span><span></span></div><span data-step-label aria-live="polite" style="font-size:13px;font-weight:600;color:var(--ink-4)"></span></div>
+      <div data-step="1" class="formgrid">
+        <label class="field">Your name<input class="input" name="name" required autocomplete="name"></label>
+        <label class="field">Email<input class="input" name="email" type="email" required autocomplete="email"></label>
+        <label class="field">I am a<select class="input" name="role"><option value="Staff">Staff member</option><option value="Student">Student</option><option value="parent">Parent / guardian</option></select></label>
+        <label class="field">Building<select class="input" name="building"><option>Locust</option><option>Grant</option><option>MCMS</option><option>District Office</option></select></label>
+        <label class="field" data-if="parent" hidden>Student's name and grade<input class="input" name="student" placeholder="e.g. Jordan Smith, 4th grade"></label>
+        <label class="field" data-if="studentid" hidden>Student ID #<input class="input" name="studentId" inputmode="numeric" placeholder="Student ID number"></label>
+      </div>
+      <div data-step="2" hidden style="display:flex;flex-direction:column;gap:16px">
+        <fieldset><legend>What's this about?</legend><div class="chips"><button type="button" class="chip" data-cat="device" aria-pressed="false">Chromebook / laptop</button><button type="button" class="chip" data-cat="damage" aria-pressed="false">Damaged or lost device</button><button type="button" class="chip" data-cat="account" aria-pressed="false">Account or password</button><button type="button" class="chip" data-cat="wifi" aria-pressed="false">Wi-Fi / internet</button><button type="button" class="chip" data-cat="print" aria-pressed="false">Printing</button><button type="button" class="chip" data-cat="av" aria-pressed="false">Display / audio</button><button type="button" class="chip" data-cat="app" aria-pressed="false">Software or app</button><button type="button" class="chip" data-cat="other" aria-pressed="false">Something else</button></div></fieldset>
+        <div class="formgrid">
+          <label class="field" data-if="tag">Device asset tag<input class="input" name="asset" placeholder="Sticker on the bottom of the device"></label>
+          <label class="field" data-if="damage" hidden>What happened?<select class="input" name="damage"><option>Dropped / cracked screen</option><option>Liquid spill</option><option>Keys or trackpad damaged</option><option>Lost</option><option>Stolen (police report needed)</option></select></label>
+          <label class="field" data-if="account" hidden>Which account?<select class="input" name="account"><option>Google / district email</option><option>Clever</option><option>Qmlativ</option><option>Other system</option></select></label>
+          <label class="field" data-if="room" hidden>Room or location<input class="input" name="room" placeholder="e.g. Room 112, library, gym"></label>
+        </div>
+      </div>
+      <div data-step="3" hidden style="display:flex;flex-direction:column;gap:16px">
+        <fieldset><legend>How urgent is it?</legend><div class="chips" style="grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr))">
+          <button type="button" class="chip u-low" data-urg="low" aria-pressed="false">Low<small>When you can</small></button>
+          <button type="button" class="chip u-normal" data-urg="normal" aria-pressed="false">Normal<small>Affecting my work</small></button>
+          <button type="button" class="chip u-high" data-urg="high" aria-pressed="false">High<small>A class or building can't work</small></button>
+        </div></fieldset>
+        <label class="field">Describe the issue<textarea class="input" name="description" rows="5" required maxlength="1000"></textarea><span style="font-weight:400;font-size:13px;color:var(--ink-4);text-align:right"><span data-count>0</span> / 1000</span></label>
+      </div>
+      <p class="error" data-error hidden role="alert"></p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px"><button type="button" class="btn btn-outline" data-back hidden>← Back</button><button type="submit" class="btn btn-green" data-next style="margin-left:auto">Next →</button></div>
+    </form>
+    <div class="done" data-done hidden role="status">
+      <h2 style="color:var(--green-dk);font-size:24px">Ticket sent</h2>
+      <p data-done-msg style="margin:10px 0">It's in the <strong data-done-queue></strong> queue. You'll get an email confirmation from the Technology team.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn btn-green" href="track.html">Track my tickets</a><button type="button" class="btn btn-outline" data-again>Submit another</button></div>
+    </div>
+  </div>
+  <aside aria-label="Where your ticket goes">
+    <div class="routing">
+      <p class="k">WHERE THIS GOES</p>
+      <p>Team: <strong data-queue></strong></p>
+      <p>Priority: <span class="prio" data-prio></span></p>
+      <p data-sla-row hidden>Target first response: <strong data-sla></strong></p>
+      <p data-office-note style="font-size:13px;color:#93A1AD;margin:0"></p>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;gap:8px">
+      <strong style="color:var(--ink)">Before you submit</strong>
+      <a href="status.html" style="font-weight:600">Check system status →</a>
+      <a href="help.html" style="font-weight:600">Try a quick fix →</a>
+      <p style="margin:4px 0 0;font-size:14px;color:var(--ink-4)">Whole classroom or building down? Call <a data-phone href="#"></a>.</p>
+    </div>
+  </aside>
+</div></div></div>
+
+</main>
+<footer class="foot"><div class="wrap">
+  <div style="display:flex;flex-direction:column;gap:4px">
+    <strong style="color:#fff">D165 Technology Department</strong>
+    <span data-location></span>
+    <span><a data-phone href="#"></a><span data-email-wrap> · <a data-email href="#"></a></span></span>
+  </div>
+  <nav aria-label="Footer"><a href="index.html">Home</a><a href="status.html">Status</a><a href="ticket.html">Submit a ticket</a><a href="devices.html">Device fees</a><a href="safety.html">Acceptable use</a></nav>
+</div></footer>
+</body>
+</html>
