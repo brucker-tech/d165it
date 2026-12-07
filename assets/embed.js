@@ -1,13 +1,13 @@
 /* D165.IT embed helper for Edlio pages.
    Usage in an Edlio Content block (source view):
-     <iframe class="d165it-frame" src="https://brucker-tech.github.io/d165it/index.html" title="D165.IT" style="width:100%;height:1900px;border:0;display:block" loading="lazy"></iframe>
-     <script src="https://brucker-tech.github.io/d165it/assets/embed.js"></script>
+     <iframe class="d165it-frame" src="https://tech.marengo165.org/index.html" title="D165.IT" style="width:100%;height:1900px;border:0;display:block" loading="lazy"></iframe>
+     <script src="https://tech.marengo165.org/assets/embed.js"></script>
    Resizes each D165.IT iframe to its content height so visitors never scroll inside a box. */
 (function () {
   if (window.__d165itEmbed) return; window.__d165itEmbed = true;
-  var ORIGIN = 'https://brucker-tech.github.io';
+  var ORIGINS = ['https://tech.marengo165.org', 'https://brucker-tech.github.io'];
   window.addEventListener('message', function (e) {
-    if (e.origin !== ORIGIN || !e.data || !e.data.d165it) return;
+    if (ORIGINS.indexOf(e.origin) < 0 || !e.data || !e.data.d165it) return;
     var frames = document.querySelectorAll('iframe');
     for (var i = 0; i < frames.length; i++) {
       if (frames[i].contentWindow !== e.source) continue;
