@@ -154,8 +154,10 @@
   var form = $('[data-ticket]');
   if (form) {
     var tk = C.tickets || {}, step = 1, data = { cat: 'device', urg: 'normal' };
-    var queues = { device: 'Device repair', damage: 'Device repair', account: 'Accounts & access', wifi: 'Network', print: 'Printing', av: 'Classroom tech', app: 'Software & data privacy', other: 'Help desk' };
-    var hints = { device: 'What is it doing (or not doing)? Any error message?', damage: 'When and how did it happen?', account: 'What were you signing in to, and what message did you see?', wifi: 'Which network, and is it just your device or everyone nearby?', print: 'Which printer, and what happens when you print?', av: 'What equipment, and what have you tried?', app: 'Which app or website, and what went wrong?', other: 'Tell us what you need.' };
+    var qcat = (location.search.match(/[?&]cat=(\w+)/) || [])[1];
+    if (qcat && form.querySelector('[data-cat="' + qcat + '"]')) { data.cat = qcat; if (qcat === 'data') { $('[name=role]', form).value = 'parent'; data.urg = 'low'; } }
+    var queues = { device: 'Device repair', damage: 'Device repair', account: 'Accounts & access', wifi: 'Network', print: 'Printing', av: 'Classroom tech', app: 'Software support', software: 'Software approval (SOPPA review)', data: 'Student data privacy', other: 'Help desk' };
+    var hints = { device: 'What is it doing (or not doing)? Any error message?', damage: 'When and how did it happen?', account: 'What were you signing in to, and what message did you see?', wifi: 'Which network, and is it just your device or everyone nearby?', print: 'Which printer, and what happens when you print?', av: 'What equipment, and what have you tried?', app: 'Which app or website, and what went wrong?', software: 'What will students do with it, and why this tool? Is there an approved tool that does the same job?', data: 'Anything else we should know about your request (e.g. which information you believe is wrong).', other: 'Tell us what you need.' };
     var urgName = { low: 'Low', normal: 'Normal', high: 'High' };
     var names = ['About you', 'The issue', 'Details'];
     var paint = function () {
@@ -171,6 +173,10 @@
       $('[data-if=damage]', form).hidden = data.cat !== 'damage';
       $('[data-if=account]', form).hidden = data.cat !== 'account';
       $('[data-if=room]', form).hidden = ['wifi', 'print', 'av'].indexOf(data.cat) < 0;
+      $('[data-if=software]', form).hidden = data.cat !== 'software';
+      $('[data-if=data]', form).hidden = data.cat !== 'data';
+      $$('[data-req-software]', form).forEach(function (i) { i.required = data.cat === 'software'; });
+      $$('[data-req-data]', form).forEach(function (i) { i.required = data.cat === 'data'; });
       $$('[data-cat]', form).forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.cat === data.cat); });
       $$('[data-urg]', form).forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.urg === data.urg); });
       $('[name=description]', form).placeholder = hints[data.cat];
@@ -210,7 +216,9 @@
           .then(function (r) { finish(r.ok); }).catch(function () { finish(false); })
           .then(function () { btn.disabled = false; btn.textContent = 'Send to Technology'; });
       } else if (tk.ticketEmail) {
-        var body = ['Name: ' + fd.name, 'Email: ' + fd.email, 'Role: ' + fd.role, 'Building: ' + fd.building, fd.student ? 'Student: ' + fd.student : '', fd.studentId ? 'Student ID #: ' + fd.studentId : '', 'Category: ' + fd.category, fd.asset ? 'Asset tag: ' + fd.asset : '', fd.damage ? 'What happened: ' + fd.damage : '', fd.account ? 'Account: ' + fd.account : '', fd.room ? 'Room: ' + fd.room : '', 'Urgency: ' + fd.urgency, '', fd.description].filter(Boolean).join('\n');
+        var body = ['Name: ' + fd.name, 'Email: ' + fd.email, 'Role: ' + fd.role, 'Building: ' + fd.building, fd.student ? 'Student: ' + fd.student : '', fd.studentId ? 'Student ID #: ' + fd.studentId : '', 'Category: ' + fd.category, fd.asset ? 'Asset tag: ' + fd.asset : '', fd.damage ? 'What happened: ' + fd.damage : '', fd.account ? 'Account: ' + fd.account : '', fd.room ? 'Room: ' + fd.room : '',
+          data.cat === 'software' ? 'App: ' + fd.swName + (fd.swUrl ? ' (' + fd.swUrl + ')' : '') + '\nGrades/subject: ' + fd.swGrades + '\nStudents log in / enter info: ' + fd.swData + '\nCost: ' + fd.swCost : '',
+          data.cat === 'data' ? 'Request: ' + fd.dataType + '\nStudent: ' + fd.dataStudent + ' — ' + fd.dataSchool + '\nParent phone: ' + fd.dataPhone + '\nParent address: ' + fd.dataAddress + '\nParent/guardian certification (typed-name signature): ' + ($('[name=dataCertify]', form).checked ? 'Yes — ' + fd.name + ', ' + new Date().toLocaleDateString() : 'No') : '', 'Urgency: ' + fd.urgency, '', fd.description].filter(Boolean).join('\n');
         location.href = 'mailto:' + tk.ticketEmail + '?subject=' + encodeURIComponent('[' + fd.urgency + '] ' + fd.category + ' — ' + fd.building) + '&body=' + encodeURIComponent(body);
         finish(true, 'Your email app opened with the ticket filled in — press Send there to finish.');
       } else {
