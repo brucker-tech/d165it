@@ -1,0 +1,224 @@
+/* D165.IT site behavior. Settings live in config.js. */
+(function () {
+  var C = window.D165 || {};
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+
+  // ---- Embedded in Edlio (iframe): mark page + report height to parent ----
+  var embedded = window.self !== window.top;
+  if (embedded) {
+    document.documentElement.classList.add('embedded');
+    var lastH = 0;
+    var sendH = function () {
+      var h = document.documentElement.scrollHeight;
+      if (Math.abs(h - lastH) > 2) { lastH = h; window.parent.postMessage({ d165it: 'height', height: h, page: location.pathname }, '*'); }
+    };
+    if (window.ResizeObserver) new ResizeObserver(sendH).observe(document.body);
+    window.addEventListener('load', sendH);
+    setInterval(sendH, 1000);
+    // Links to other site pages open at top of the parent page
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (a && a.target === '_top') return;
+      if (a && /^https?:/.test(a.getAttribute('href')) && a.host !== location.host) a.target = '_blank';
+    });
+  }
+
+  // ---- Office hours ----
+  var mins = function (t) { var p = String(t || '0:0').split(':'); return (+p[0] || 0) * 60 + (+p[1] || 0); };
+  var fmt = function (t) { var v = mins(t), h = Math.floor(v / 60), m = v % 60; return ((h % 12) || 12) + (m ? ':' + String(m).padStart(2, '0') : '') + (h < 12 ? ' AM' : ' PM'); };
+  var hours = C.hours || {};
+  function isOpen() {
+    var now = new Date(), d = now.getDay(), n = now.getHours() * 60 + now.getMinutes();
+    return d >= 1 && d <= 5 && n >= mins(hours.open) && n < mins(hours.close);
+  }
+  function paintOffice() {
+    var open = isOpen();
+    $$('[data-office]').forEach(function (el) {
+      el.innerHTML = '<span class="dot' + (open ? '' : ' closed') + '"></span>Tech office ' + (open ? 'open' : 'closed') + ' · M–F ' + fmt(hours.open) + '–' + fmt(hours.close);
+    });
+    $$('[data-office-note]').forEach(function (el) {
+      el.textContent = open ? 'The tech office is open now.' : 'The office is closed right now — we’ll pick this up next school day.';
+    });
+  }
+  paintOffice(); setInterval(paintOffice, 60000);
+
+  // ---- Contact details ----
+  var ct = C.contact || {};
+  $$('[data-phone]').forEach(function (el) { el.textContent = ct.phone; if (el.tagName === 'A') el.href = ct.phoneHref; });
+  $$('[data-email]').forEach(function (el) { if (ct.email) { el.textContent = ct.email; el.href = 'mailto:' + ct.email; } else el.hidden = true; });
+  $$('[data-email-wrap]').forEach(function (el) { if (!ct.email) el.hidden = true; });
+  $$('[data-location]').forEach(function (el) { if (ct.location) el.textContent = ct.location; else el.hidden = true; });
+
+  // ---- Alert banner ----
+  var al = C.alert || {}, alertEl = $('[data-alert]');
+  if (alertEl && al.text && sessionStorageGet('d165-alert') !== al.text) {
+    alertEl.hidden = false;
+    $('p', alertEl).innerHTML = esc(al.text) + (al.link ? ' <a href="' + esc(al.link) + '" style="color:inherit;font-weight:600">' + esc(al.linkText || 'Details') + '</a>' : '');
+    $('button', alertEl).addEventListener('click', function () { alertEl.hidden = true; sessionStorageSet('d165-alert', al.text); });
+  }
+  function sessionStorageGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+  function sessionStorageSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+
+  // ---- Status (pill on every page + status page) ----
+  var st = C.status || {}, svcs = st.services || [];
+  var issues = svcs.filter(function (s) { return s.state !== 'ok'; });
+  var worst = svcs.some(function (s) { return s.state === 'down'; }) ? 'down' : issues.length ? 'warn' : 'ok';
+  var overall = issues.length ? issues.length + ' service' + (issues.length > 1 ? 's' : '') + ' with issues' : 'All systems operational';
+  $$('[data-status-pill]').forEach(function (el) {
+    el.innerHTML = '<span class="dot ' + (worst === 'ok' ? '' : worst) + '"></span>' + overall + ' · view status';
+  });
+  var sh = $('[data-status-head]');
+  if (sh) {
+    sh.className = 'statushead ' + (worst === 'ok' ? '' : worst);
+    $('h1', sh).textContent = issues.length ? overall + ' — we’re on it' : overall;
+    $('.dot', sh).className = 'dot ' + (worst === 'ok' ? '' : worst);
+    var upd = $('[data-updated]', sh);
+    if (st.updated) upd.textContent = 'Last updated ' + new Date(st.updated).toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+    else upd.hidden = true;
+    var lbl = { ok: 'Operational', warn: 'Degraded', down: 'Outage' };
+    $('[data-services]').innerHTML = svcs.map(function (s) {
+      return '<div class="row"><span><span class="nm">' + esc(s.name) + '</span><span class="nt">' + esc(s.note) + '</span></span><span class="badge ' + (s.state === 'ok' ? '' : esc(s.state)) + '">' + lbl[s.state] + '</span></div>';
+    }).join('');
+    var mt = st.metrics || [], mEl = $('[data-metrics]');
+    if (mt.length) mEl.querySelector('.grid').innerHTML = mt.map(function (m) { return '<div class="metric"><span class="l">' + esc(m.label) + '</span><span class="v">' + esc(m.value) + '</span><span class="s">' + esc(m.sub || '') + '</span></div>'; }).join('');
+    else mEl.hidden = true;
+    var mn = st.maintenance || [], nEl = $('[data-maint]');
+    if (mn.length) nEl.querySelector('.stack').innerHTML = mn.map(function (m) { return '<div class="card mrow"><span class="date">' + esc(m.date) + '</span><span><strong style="color:var(--ink)">' + esc(m.title) + '</strong><span class="nt" style="display:block;font-size:14px;color:var(--ink-4)">' + esc(m.detail || '') + '</span></span></div>'; }).join('');
+    else nEl.querySelector('.stack').innerHTML = '<p class="card" style="margin:0;color:var(--ink-3)">No maintenance scheduled right now.</p>';
+  }
+
+  // ---- Quick fixes search ----
+  var q = $('[data-fix-search]');
+  if (q) {
+    var none = $('[data-fix-none]');
+    q.addEventListener('input', function () {
+      var v = q.value.trim().toLowerCase(), shown = 0;
+      $$('.fix').forEach(function (f) {
+        var hit = !v || f.textContent.toLowerCase().indexOf(v) > -1 || (f.dataset.keys || '').indexOf(v) > -1;
+        f.hidden = !hit; if (hit) shown++;
+      });
+      none.hidden = shown > 0;
+      $('q', none).textContent = q.value;
+    });
+  }
+  $$('[data-pw-reset]').forEach(function (el) {
+    if (C.links && C.links.passwordReset) { el.href = C.links.passwordReset; } else { el.outerHTML = 'the password reset steps from your building office'; }
+  });
+
+  // ---- Fees + estimator ----
+  var fees = C.fees || {};
+  var money = function (v) { return v == null || v === '' ? null : (typeof v === 'number' ? '$' + v.toFixed(2).replace(/\.00$/, '') : String(v)); };
+  $$('[data-fee]').forEach(function (el) { var v = money(fees[el.dataset.fee]); el.textContent = v || 'Contact Tech'; });
+  $$('[data-fee-note]').forEach(function (el) { if (fees.note) el.textContent = fees.note; });
+  var est = $('[data-estimator]');
+  if (est) {
+    var part = $('[name=part]', est), cause = $('[name=cause]', est), out = $('[data-est-out]', est), sub = $('[data-est-sub]', est);
+    $$('option', part).forEach(function (o) { if (!money(fees[o.value])) o.remove(); });
+    if (!part.options.length) { est.hidden = true; }
+    var calc = function () {
+      if (!part.value) return;
+      var p = part.value, w = cause.value, v = money(fees[p]), note = 'Final amount set after our assessment.';
+      if (w === 'first' && p !== 'charger') { v = 'Covered'; note = p === 'device' ? 'Uses your one replacement for this school year.' : 'Breaks are covered by the warranty.'; }
+      else if (w === 'used' && p === 'screen') { v = 'Covered'; note = 'Breaks are covered by the warranty.'; }
+      else if (w !== 'none' && p === 'charger') { note = 'Ask Tech whether your warranty covers chargers.'; }
+      out.textContent = v; sub.textContent = note;
+    };
+    part.addEventListener('change', calc); cause.addEventListener('change', calc); calc();
+  }
+  $$('[data-care-flyer]').forEach(function (el) { if (C.links && C.links.careFlyer) el.href = C.links.careFlyer; else el.hidden = true; });
+
+  // ---- AUP ----
+  var aup = C.aup || {};
+  $$('[data-aup-link]').forEach(function (el) { if (aup.url) el.href = aup.url; else el.hidden = true; });
+  $$('[data-aup-meta]').forEach(function (el) {
+    var bits = []; if (aup.year) bits.push(aup.year + ' school year'); if (aup.policy) bits.push('Board Policy ' + aup.policy); if (aup.reviewed) bits.push('last reviewed ' + aup.reviewed);
+    if (bits.length) el.textContent = bits.join(' · '); else el.hidden = true;
+  });
+  $$('[data-approved-apps]').forEach(function (el) { if (C.links && C.links.approvedApps) el.href = C.links.approvedApps; else el.hidden = true; });
+  $$('[data-security-email]').forEach(function (el) {
+    var to = ct.securityEmail || ct.email || (C.tickets || {}).ticketEmail;
+    if (to) el.href = 'mailto:' + to + '?subject=' + encodeURIComponent('Suspicious email report'); else el.hidden = true;
+  });
+
+  // ---- Security tips ----
+  var tipEl = $('[data-tip]');
+  if (tipEl) {
+    var tips = $$('li', $('[data-tips]')).map(function (li) { return li.textContent; }), ti = 0;
+    var showTip = function () { tipEl.textContent = tips[ti]; $('[data-tip-num]').textContent = 'Security tip ' + (ti + 1) + ' of ' + tips.length; };
+    $('[data-tip-next]').addEventListener('click', function () { ti = (ti + 1) % tips.length; showTip(); }); showTip();
+  }
+
+  // ---- Ticket wizard ----
+  var form = $('[data-ticket]');
+  if (form) {
+    var tk = C.tickets || {}, step = 1, data = { cat: 'device', urg: 'normal' };
+    var queues = { device: 'Device repair', damage: 'Device repair', account: 'Accounts & access', wifi: 'Network', print: 'Printing', av: 'Classroom tech', app: 'Software & data privacy', other: 'Help desk' };
+    var hints = { device: 'What is it doing (or not doing)? Any error message?', damage: 'When and how did it happen?', account: 'What were you signing in to, and what message did you see?', wifi: 'Which network, and is it just your device or everyone nearby?', print: 'Which printer, and what happens when you print?', av: 'What equipment, and what have you tried?', app: 'Which app or website, and what went wrong?', other: 'Tell us what you need.' };
+    var urgName = { low: 'Low', normal: 'Normal', high: 'High' };
+    var names = ['About you', 'The issue', 'Details'];
+    var paint = function () {
+      $$('[data-step]', form).forEach(function (s) { s.hidden = +s.dataset.step !== step; });
+      $$('.progress span', form).forEach(function (b, i) { b.className = i < step ? 'on' : ''; });
+      $('[data-step-label]', form).textContent = 'Step ' + step + ' of 3 · ' + names[step - 1];
+      $('[data-back]', form).hidden = step === 1;
+      $('[data-next]', form).textContent = step < 3 ? 'Next →' : 'Send to Technology';
+      var role = $('[name=role]', form).value;
+      $('[data-if=parent]', form).hidden = role !== 'parent';
+      $('[data-if=studentid]', form).hidden = role === 'Staff';
+      $('[data-if=tag]', form).hidden = !(data.cat === 'device' || data.cat === 'damage');
+      $('[data-if=damage]', form).hidden = data.cat !== 'damage';
+      $('[data-if=account]', form).hidden = data.cat !== 'account';
+      $('[data-if=room]', form).hidden = ['wifi', 'print', 'av'].indexOf(data.cat) < 0;
+      $$('[data-cat]', form).forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.cat === data.cat); });
+      $$('[data-urg]', form).forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.urg === data.urg); });
+      $('[name=description]', form).placeholder = hints[data.cat];
+      $('[data-queue]').textContent = queues[data.cat];
+      var pr = $('[data-prio]'); pr.textContent = urgName[data.urg];
+      pr.style.background = { low: '#E3F2E5', normal: '#E6EEF8', high: '#FDE2E2' }[data.urg];
+      pr.style.color = { low: '#1F6B2D', normal: '#1E4F8A', high: '#9B1C1C' }[data.urg];
+      var sla = (tk.sla || {})[data.urg], slaRow = $('[data-sla-row]');
+      slaRow.hidden = !sla; if (sla) $('[data-sla]').textContent = sla;
+    };
+    $$('[data-cat]', form).forEach(function (b) { b.addEventListener('click', function () { data.cat = b.dataset.cat; paint(); }); });
+    $$('[data-urg]', form).forEach(function (b) { b.addEventListener('click', function () { data.urg = b.dataset.urg; paint(); }); });
+    $('[name=role]', form).addEventListener('change', paint);
+    var desc = $('[name=description]', form);
+    desc.addEventListener('input', function () { $('[data-count]', form).textContent = desc.value.length; });
+    $('[data-back]', form).addEventListener('click', function () { step--; paint(); form.scrollIntoView({ block: 'start' }); });
+    var valid = function () {
+      var bad = $$('[data-step="' + step + '"] [required]', form).filter(function (i) { return !i.checkValidity(); });
+      if (bad.length) { bad[0].reportValidity(); return false; } return true;
+    };
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!valid()) return;
+      if (step < 3) { step++; paint(); form.scrollIntoView({ block: 'start' }); return; }
+      var fd = {}; $$('input,select,textarea', form).forEach(function (i) { if (i.name && i.type !== 'file') fd[i.name] = i.value; });
+      fd.category = $('[data-cat="' + data.cat + '"]', form).textContent.trim(); fd.queue = queues[data.cat]; fd.urgency = urgName[data.urg];
+      var err = $('[data-error]', form); err.hidden = true;
+      var finish = function (ok, extra) {
+        if (!ok) { err.hidden = false; err.textContent = 'We couldn’t send that. Please call ' + ct.phone + '.'; return; }
+        form.hidden = true; var d = $('[data-done]'); d.hidden = false;
+        $('[data-done-queue]', d).textContent = fd.queue;
+        if (extra) $('[data-done-msg]', d).textContent = extra;
+      };
+      if (tk.endpoint) {
+        var btn = $('[data-next]', form); btn.disabled = true; btn.textContent = 'Sending…';
+        fetch(tk.endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(fd) })
+          .then(function (r) { finish(r.ok); }).catch(function () { finish(false); })
+          .then(function () { btn.disabled = false; btn.textContent = 'Send to Technology'; });
+      } else if (tk.ticketEmail) {
+        var body = ['Name: ' + fd.name, 'Email: ' + fd.email, 'Role: ' + fd.role, 'Building: ' + fd.building, fd.student ? 'Student: ' + fd.student : '', fd.studentId ? 'Student ID #: ' + fd.studentId : '', 'Category: ' + fd.category, fd.asset ? 'Asset tag: ' + fd.asset : '', fd.damage ? 'What happened: ' + fd.damage : '', fd.account ? 'Account: ' + fd.account : '', fd.room ? 'Room: ' + fd.room : '', 'Urgency: ' + fd.urgency, '', fd.description].filter(Boolean).join('\n');
+        location.href = 'mailto:' + tk.ticketEmail + '?subject=' + encodeURIComponent('[' + fd.urgency + '] ' + fd.category + ' — ' + fd.building) + '&body=' + encodeURIComponent(body);
+        finish(true, 'Your email app opened with the ticket filled in — press Send there to finish.');
+      } else {
+        finish(false);
+      }
+    });
+    $('[data-again]').addEventListener('click', function () { form.reset(); step = 1; data = { cat: 'device', urg: 'normal' }; form.hidden = false; $('[data-done]').hidden = true; $('[data-count]', form).textContent = 0; paint(); });
+    paint();
+  }
+  $$('[data-portal]').forEach(function (el) { el.href = (C.tickets || {}).portal || '#'; });
+})();
