@@ -52,41 +52,62 @@
   $$('[data-location]').forEach(function (el) { if (ct.location) el.textContent = ct.location; else el.hidden = true; });
 
   // ---- Alert banner ----
-  var al = C.alert || {}, alertEl = $('[data-alert]');
-  if (alertEl && al.text && sessionStorageGet('d165-alert') !== al.text) {
-    alertEl.hidden = false;
-    $('p', alertEl).innerHTML = esc(al.text) + (al.link ? ' <a href="' + esc(al.link) + '" style="color:inherit;font-weight:600">' + esc(al.linkText || 'Details') + '</a>' : '');
-    $('button', alertEl).addEventListener('click', function () { alertEl.hidden = true; sessionStorageSet('d165-alert', al.text); });
-  }
   function sessionStorageGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
   function sessionStorageSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+  var alertEl = $('[data-alert]');
+  if (alertEl) $('button', alertEl).addEventListener('click', function () { alertEl.hidden = true; sessionStorageSet('d165-alert', alertEl.dataset.text || ''); });
+  function renderAlert(al) {
+    if (!alertEl) return;
+    al = al || {};
+    if (!al.text || sessionStorageGet('d165-alert') === al.text) { alertEl.hidden = true; return; }
+    alertEl.dataset.text = al.text;
+    alertEl.hidden = false;
+    var link = al.link || 'status.html';
+    $('p', alertEl).innerHTML = esc(al.text) + ' <a href="' + esc(link) + '" style="color:inherit;font-weight:600">' + esc(al.linkText || 'See status') + '</a>';
+  }
 
   // ---- Status (pill on every page + status page) ----
-  var st = C.status || {}, svcs = st.services || [];
-  var issues = svcs.filter(function (s) { return s.state !== 'ok'; });
-  var worst = svcs.some(function (s) { return s.state === 'down'; }) ? 'down' : issues.length ? 'warn' : 'ok';
-  var overall = issues.length ? issues.length + ' service' + (issues.length > 1 ? 's' : '') + ' with issues' : 'All systems operational';
-  $$('[data-status-pill]').forEach(function (el) {
-    el.innerHTML = '<span class="dot ' + (worst === 'ok' ? '' : worst) + '"></span>' + overall + ' · view status';
-  });
-  var sh = $('[data-status-head]');
-  if (sh) {
+  function renderStatus(st) {
+    st = st || {}; var svcs = st.services || [];
+    var issues = svcs.filter(function (s) { return s.state !== 'ok'; });
+    var worst = svcs.some(function (s) { return s.state === 'down'; }) ? 'down' : issues.length ? 'warn' : 'ok';
+    var overall = issues.length ? issues.length + ' service' + (issues.length > 1 ? 's' : '') + ' with issues' : 'All systems operational';
+    $$('[data-status-pill]').forEach(function (el) {
+      el.innerHTML = '<span class="dot ' + (worst === 'ok' ? '' : worst) + '"></span>' + overall + ' · view status';
+    });
+    var sh = $('[data-status-head]');
+    if (!sh) return;
     sh.className = 'statushead ' + (worst === 'ok' ? '' : worst);
     $('h1', sh).textContent = issues.length ? overall + ' — we’re on it' : overall;
     $('.dot', sh).className = 'dot ' + (worst === 'ok' ? '' : worst);
     var upd = $('[data-updated]', sh);
-    if (st.updated) upd.textContent = 'Last updated ' + new Date(st.updated).toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+    if (st.updated) { upd.hidden = false; upd.textContent = 'Last updated ' + new Date(st.updated).toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); }
     else upd.hidden = true;
     var lbl = { ok: 'Operational', warn: 'Degraded', down: 'Outage' };
     $('[data-services]').innerHTML = svcs.map(function (s) {
-      return '<div class="row"><span><span class="nm">' + esc(s.name) + '</span><span class="nt">' + esc(s.note) + '</span></span><span class="badge ' + (s.state === 'ok' ? '' : esc(s.state)) + '">' + lbl[s.state] + '</span></div>';
+      var state = lbl[s.state] ? s.state : 'ok';
+      return '<div class="row"><span><span class="nm">' + esc(s.name) + '</span><span class="nt">' + esc(s.note || '') + '</span></span><span class="badge ' + (state === 'ok' ? '' : state) + '">' + lbl[state] + '</span></div>';
     }).join('');
     var mt = st.metrics || [], mEl = $('[data-metrics]');
-    if (mt.length) mEl.querySelector('.grid').innerHTML = mt.map(function (m) { return '<div class="metric"><span class="l">' + esc(m.label) + '</span><span class="v">' + esc(m.value) + '</span><span class="s">' + esc(m.sub || '') + '</span></div>'; }).join('');
+    if (mt.length) { mEl.hidden = false; mEl.querySelector('.grid').innerHTML = mt.map(function (m) { return '<div class="metric"><span class="l">' + esc(m.label) + '</span><span class="v">' + esc(m.value) + '</span><span class="s">' + esc(m.sub || '') + '</span></div>'; }).join(''); }
     else mEl.hidden = true;
     var mn = st.maintenance || [], nEl = $('[data-maint]');
     if (mn.length) nEl.querySelector('.stack').innerHTML = mn.map(function (m) { return '<div class="card mrow"><span class="date">' + esc(m.date) + '</span><span><strong style="color:var(--ink)">' + esc(m.title) + '</strong><span class="nt" style="display:block;font-size:14px;color:var(--ink-4)">' + esc(m.detail || '') + '</span></span></div>'; }).join('');
     else nEl.querySelector('.stack').innerHTML = '<p class="card" style="margin:0;color:var(--ink-3)">No maintenance scheduled right now.</p>';
+  }
+
+  // Render saved defaults first, then replace with the live Status sheet via the relay.
+  renderAlert(C.alert); renderStatus(C.status);
+  var liveUrl = (C.status || {}).liveUrl || ((C.tickets || {}).endpoint ? C.tickets.endpoint + '?status=1' : '');
+  if (liveUrl && window.fetch) {
+    fetch(liveUrl).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j || !j.ok || !j.services || !j.services.length) return;
+      var merged = {}; for (var k in (C.status || {})) merged[k] = C.status[k];
+      merged.services = j.services; merged.updated = j.updated || '';
+      renderStatus(merged);
+      renderAlert({ text: j.alert || '', link: 'status.html', linkText: 'See status' });
+      if (window.parent !== window) try { window.dispatchEvent(new Event('resize')); } catch (e) {}
+    }).catch(function () {});
   }
 
   // ---- Quick fixes search ----
