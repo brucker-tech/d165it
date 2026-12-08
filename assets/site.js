@@ -210,16 +210,27 @@
         $('[data-done-queue]', d).textContent = fd.queue;
         if (extra) $('[data-done-msg]', d).textContent = extra;
       };
+      fd.dataCertify = $('[name=dataCertify]', form).checked ? 'Yes' : 'No';
+      var body = ['Name: ' + fd.name, 'Email: ' + fd.email, 'Role: ' + fd.role, 'Building: ' + fd.building, fd.student ? 'Student: ' + fd.student : '', fd.studentId ? 'Student ID #: ' + fd.studentId : '', 'Category: ' + fd.category, fd.asset ? 'Asset tag: ' + fd.asset : '', fd.damage ? 'What happened: ' + fd.damage : '', fd.account ? 'Account: ' + fd.account : '', fd.room ? 'Room: ' + fd.room : '',
+        data.cat === 'software' ? 'App: ' + fd.swName + (fd.swUrl ? ' (' + fd.swUrl + ')' : '') + '\nGrades/subject: ' + fd.swGrades + '\nStudents log in / enter info: ' + fd.swData + '\nCost: ' + fd.swCost : '',
+        data.cat === 'data' ? 'Request: ' + fd.dataType + '\nStudent: ' + fd.dataStudent + ' — ' + fd.dataSchool + '\nParent phone: ' + fd.dataPhone + '\nParent address: ' + fd.dataAddress + '\nParent/guardian certification (typed-name signature): ' + (fd.dataCertify === 'Yes' ? 'Yes — ' + fd.name + ', ' + new Date().toLocaleDateString() : 'No') : '', 'Urgency: ' + fd.urgency, '', fd.description].filter(Boolean).join('\n');
+      var subject = '[' + fd.urgency + '] ' + fd.category + ' — ' + fd.building;
+      var mailHref = tk.ticketEmail ? 'mailto:' + tk.ticketEmail + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body) : '';
+      var fail = function () {
+        err.hidden = false;
+        err.innerHTML = '';
+        err.appendChild(document.createTextNode('We couldn’t send that right now. Please call ' + ct.phone + (mailHref ? ', or ' : '.')));
+        if (mailHref) { var a = document.createElement('a'); a.href = mailHref; a.textContent = 'send it by email instead'; err.appendChild(a); err.appendChild(document.createTextNode('.')); }
+      };
       if (tk.endpoint) {
         var btn = $('[data-next]', form); btn.disabled = true; btn.textContent = 'Sending…';
-        fetch(tk.endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(fd) })
-          .then(function (r) { finish(r.ok); }).catch(function () { finish(false); })
+        fetch(tk.endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fields: fd, subject: subject, body: body }) })
+          .then(function (r) { return r.json(); })
+          .then(function (j) { if (j && j.ok) finish(true, 'Your request was sent to the Technology team. You’ll hear back by email.'); else fail(); })
+          .catch(fail)
           .then(function () { btn.disabled = false; btn.textContent = 'Send to Technology'; });
-      } else if (tk.ticketEmail) {
-        var body = ['Name: ' + fd.name, 'Email: ' + fd.email, 'Role: ' + fd.role, 'Building: ' + fd.building, fd.student ? 'Student: ' + fd.student : '', fd.studentId ? 'Student ID #: ' + fd.studentId : '', 'Category: ' + fd.category, fd.asset ? 'Asset tag: ' + fd.asset : '', fd.damage ? 'What happened: ' + fd.damage : '', fd.account ? 'Account: ' + fd.account : '', fd.room ? 'Room: ' + fd.room : '',
-          data.cat === 'software' ? 'App: ' + fd.swName + (fd.swUrl ? ' (' + fd.swUrl + ')' : '') + '\nGrades/subject: ' + fd.swGrades + '\nStudents log in / enter info: ' + fd.swData + '\nCost: ' + fd.swCost : '',
-          data.cat === 'data' ? 'Request: ' + fd.dataType + '\nStudent: ' + fd.dataStudent + ' — ' + fd.dataSchool + '\nParent phone: ' + fd.dataPhone + '\nParent address: ' + fd.dataAddress + '\nParent/guardian certification (typed-name signature): ' + ($('[name=dataCertify]', form).checked ? 'Yes — ' + fd.name + ', ' + new Date().toLocaleDateString() : 'No') : '', 'Urgency: ' + fd.urgency, '', fd.description].filter(Boolean).join('\n');
-        location.href = 'mailto:' + tk.ticketEmail + '?subject=' + encodeURIComponent('[' + fd.urgency + '] ' + fd.category + ' — ' + fd.building) + '&body=' + encodeURIComponent(body);
+      } else if (mailHref) {
+        location.href = mailHref;
         finish(true, 'Your email app opened with the ticket filled in — press Send there to finish.');
       } else {
         finish(false);

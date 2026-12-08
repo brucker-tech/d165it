@@ -48,7 +48,7 @@ window.D165 = {
   // (e.g. a Google Apps Script web app that emails the Incident IQ inbox).
   // With no endpoint, the form opens the user's email app addressed to ticketEmail.
   tickets: {
-    endpoint: "",
+    endpoint: "https://script.google.com/macros/s/AKfycbyE5gC3eTmS7zr6bJoNlxv2sQGFemtCpOdPSG0VNjzkwMoQGAyzZ32OhZ7Lm_cwqs7X/exec",
     ticketEmail: "tickets@marengo165.incidentiq.com",
     portal: "https://marengo165.incidentiq.com/",
     sla: { low: "", normal: "", high: "" }   // e.g. "Within 2 school days"
