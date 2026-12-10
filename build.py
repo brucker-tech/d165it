@@ -2,6 +2,12 @@
 """Builds the D165.IT pages from one shared template. Run: python3 build.py"""
 import os
 HERE = os.path.dirname(os.path.abspath(__file__))
+import hashlib
+def _v(rel):
+    # Short content hash so browsers fetch the new file as soon as it changes.
+    with open(os.path.join(HERE, rel), 'rb') as f:
+        return hashlib.md5(f.read()).hexdigest()[:8]
+V_CSS, V_CFG, V_JS = _v('assets/site.css'), _v('assets/config.js'), _v('assets/site.js')
 
 NAV = [('home', 'Home', 'index.html'), ('status', 'Status', 'status.html'), ('help', 'Quick fixes', 'help.html'),
        ('track', 'Track a ticket', 'track.html'), ('devices', 'Devices & fees', 'devices.html'), ('recovery', 'Device recovery', 'recovery.html'), ('safety', 'Safety & policies', 'safety.html')]
@@ -20,9 +26,9 @@ def page(key, title, desc, body):
 <title>{title} · D165.IT — District 165 Technology</title>
 <meta name="description" content="{desc}">
 <link rel="icon" href="assets/district-logo.png">
-<link rel="stylesheet" href="assets/site.css">
-<script src="assets/config.js"></script>
-<script src="assets/site.js" defer></script>
+<link rel="stylesheet" href="assets/site.css?v={V_CSS}">
+<script src="assets/config.js?v={V_CFG}"></script>
+<script src="assets/site.js?v={V_JS}" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -63,7 +69,7 @@ HOME = f'''
     <a class="tile" href="help.html"><span class="ic" style="color:var(--green)">{icon('<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01"/>')}</span><span class="tt">Quick fixes</span><span class="td">Passwords, Wi-Fi, charging, printing — fix it in minutes.</span></a>
     <a class="tile" href="track.html"><span class="ic" style="color:var(--green)">{icon('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>')}</span><span class="tt">Track a ticket</span><span class="td">See where your request is and add details.</span></a>
     <a class="tile" href="devices.html"><span class="ic" style="color:var(--green)">{icon('<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/>')}</span><span class="tt">Devices &amp; fees</span><span class="td">Chromebook care, loaners, and repair costs.</span></a>
-    <a class="tile" href="safety.html"><span class="ic" style="color:var(--green)">{icon('<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/>')}</span><span class="tt">Safety &amp; policies</span><span class="td">Acceptable use, what we monitor, reporting phishing.</span></a>
+    <a class="tile" href="safety.html"><span class="ic" style="color:var(--green)">{icon('<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/>')}</span><span class="tt">Safety &amp; policies</span><span class="td">Acceptable use, what we monitor, reporting phishing with CyberNut.</span></a>
   </div>
 </section>
 
@@ -106,7 +112,7 @@ STATUS = '''
 '''
 
 FIXES = [
-  ('password login account locked google', 'I forgot my password', '<p style="margin:0">Students: ask your teacher — they can reset it in class.<br>Staff: use <a data-pw-reset href="#">the password reset page</a>, or submit a ticket under “Account or password.”</p>'),
+  ('password login account locked google', 'I forgot my password', '<p style="margin:0">Students: ask your teacher — they can reset it in class.<br>Staff: use <a data-pw-reset href="#">the password reset page</a>, or call us at ext. 500.</p>'),
   ('chromebook power charge battery dead', "My Chromebook won't turn on or charge", '<ol><li>Plug in the charger for 15 minutes and check that the light comes on.</li><li>Hold Refresh + Power for 10 seconds.</li><li>Still dead? <a href="ticket.html">Submit a ticket</a> with the asset tag.</li></ol>'),
   ('wifi wireless internet network connect', "I can't connect to Wi-Fi", '<ol><li>Turn Wi-Fi off and back on.</li><li>Forget the network and reconnect.</li><li>Check <a href="status.html">System status</a> — if your building shows an issue, we are already on it.</li></ol>'),
   ('print printer printing release', 'My print job won’t come out', '<ol><li>Make sure you picked the right printer.</li><li>Sign in at the printer to release your job.</li><li>Check <a href="status.html">System status</a> for printing issues before submitting a ticket.</li></ol>'),
@@ -134,18 +140,19 @@ HELP = '''
 '''
 
 CATS = [('device', 'Chromebook / laptop'), ('damage', 'Damaged or lost device'), ('account', 'Account or password'), ('wifi', 'Wi-Fi / internet'),
-        ('print', 'Printing'), ('av', 'Display / audio'), ('app', 'Problem with software or an app'), ('software', 'New software request (staff)'),
+        ('print', 'Printing'), ('av', 'Display / audio'), ('app', 'Problem with software or an app'),
         ('data', 'Student data request (parent/guardian)'), ('other', 'Something else')]
 TICKET = '''
 <div class="page"><div class="wrap" style="max-width:1100px"><div class="layout">
   <div class="main card" style="padding:clamp(20px,4vw,36px);display:flex;flex-direction:column;gap:24px">
-    <div><h1 style="font-size:clamp(26px,4vw,34px)">Submit a ticket</h1><p class="lede" style="font-size:16px">Three quick steps. When you finish, your email app opens with the ticket filled in — press Send and it lands in our ticket system.</p></div>
+    <div><h1 style="font-size:clamp(26px,4vw,34px)">Submit a ticket</h1><p class="lede" style="font-size:16px">For parents, guardians, and students. Three quick steps, and your request goes straight to our ticket system.</p></div>
+    <div role="note" style="display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;background:#E6EEF8;border:1px solid #B9CDE6;border-radius:12px;padding:16px 18px"><p style="margin:0;flex:1 1 280px;color:#1E3A5F"><strong>District staff:</strong> please don't use this form. Sign in to Incident IQ with your @marengo165.org Google account to submit and track your tickets.</p><a class="btn" href="https://marengo165.incidentiq.com/" target="_blank" rel="noopener" style="background:#1E4F8A;color:#fff">Staff ticket portal →</a></div>
     <form data-ticket novalidate style="display:flex;flex-direction:column;gap:20px">
       <div style="display:flex;flex-direction:column;gap:8px"><div class="progress" aria-hidden="true"><span></span><span></span><span></span></div><span data-step-label aria-live="polite" style="font-size:13px;font-weight:600;color:var(--ink-4)"></span></div>
       <div data-step="1" class="formgrid">
         <label class="field">Your name<input class="input" name="name" required autocomplete="name"></label>
-        <label class="field">Email<input class="input" name="email" type="email" required autocomplete="email"></label>
-        <label class="field">I am a<select class="input" name="role"><option value="Staff">Staff member</option><option value="Student">Student</option><option value="parent">Parent / guardian</option></select></label>
+        <label class="field">Email<input class="input" name="email" type="email" required autocomplete="email" data-no-staff-email><span class="hint" data-staff-email-msg hidden role="alert" style="font-weight:400;font-size:14px;color:#9B1C1C">District staff emails (@marengo165.org) can't be used here. Please submit your ticket in <a href="https://marengo165.incidentiq.com/" target="_blank" rel="noopener">Incident IQ</a>.</span></label>
+        <label class="field">I am a<select class="input" name="role"><option value="parent">Parent / guardian</option><option value="Student">Student</option></select></label>
         <label class="field">Building<select class="input" name="building"><option>Locust</option><option>Grant</option><option>MCMS</option><option>District Office</option></select></label>
         <label class="field" data-if="parent" hidden>Student's name and grade<input class="input" name="student" placeholder="e.g. Jordan Smith, 4th grade"></label>
         <label class="field" data-if="studentid" hidden>Student ID #<input class="input" name="studentId" inputmode="numeric" placeholder="Student ID number"></label>
@@ -188,6 +195,7 @@ TICKET = '''
         </div></fieldset>
         <label class="field">Describe the issue<textarea class="input" name="description" rows="5" required maxlength="1000"></textarea><span style="font-weight:400;font-size:13px;color:var(--ink-4);text-align:right"><span data-count>0</span> / 1000</span></label>
       </div>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <p class="error" data-error hidden role="alert"></p>
       <div style="display:flex;flex-wrap:wrap;gap:10px"><button type="button" class="btn btn-outline" data-back hidden>← Back</button><button type="submit" class="btn btn-green" data-next style="margin-left:auto">Next →</button></div>
     </form>
@@ -304,7 +312,7 @@ SAFETY = '''
     </div>
   </section>
   <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:stretch">
-    <section class="banner rust col" aria-labelledby="ph" style="flex:1 1 340px"><h2 id="ph" style="color:#fff;font-size:22px">Got a suspicious email?</h2><p style="color:#FBE3DC">Don't click links or open attachments. Forward it to Tech using the button below, then delete it — we'll check whether others got it too.</p><a class="btn btn-white" data-security-email href="#" style="color:#7A2F1D">Report phishing</a></section>
+    <section class="banner rust col" aria-labelledby="ph" style="flex:1 1 340px"><h2 id="ph" style="color:#fff;font-size:22px">Got a suspicious email?</h2><p style="color:#FBE3DC">Don't click links, open attachments, or reply. <strong style="color:#fff">Please don't forward it to Tech.</strong></p><ol style="color:#FBE3DC;margin:0;padding-left:20px;line-height:1.6"><li><strong style="color:#fff">Staff:</strong> open the email in Gmail and click the <strong style="color:#fff">CyberNut squirrel icon</strong> to report it. CyberNut removes it and alerts Tech.</li><li><strong style="color:#fff">Students:</strong> tell your teacher and don't open it.</li><li>Already clicked a link or entered your password? <a href="ticket.html?cat=account" style="color:#fff;text-decoration:underline">Submit an account ticket</a> or call us right away.</li></ol></section>
     <section class="banner dark col" aria-live="polite" style="flex:1 1 340px"><h2 data-tip-num style="color:var(--mint);font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-family:Inter,sans-serif"></h2><p data-tip style="font-size:17px"></p><button type="button" class="btn btn-outline" data-tip-next style="background:transparent;color:#fff;border-color:#4C5D6C">Next tip →</button>
       <ul data-tips hidden><li>Real district messages never ask for your password. If an email asks you to "verify" your account, report it.</li><li>Lock your Chromebook (Search + L) whenever you step away from it.</li><li>Check the sender's address, not just the name. Look-alike domains are a common trick.</li><li>Use a different password for your district account than for anything personal.</li><li>Not sure about a link? Hover over it to see where it really goes before you click.</li></ul></section>
   </div>
@@ -312,13 +320,13 @@ SAFETY = '''
     <h2 id="priv" class="eyebrow" style="margin:0">Student data privacy (SOPPA)</h2>
     <p style="margin:0;color:#3D4852">Every app or website used with students is reviewed before use. We only approve tools whose vendors sign a student data privacy agreement, as Illinois SOPPA requires.</p>
     <ol class="steps grid" style="--min:180px">
-      <li class="card" style="background:var(--bg);border:0"><strong>1 · Request</strong><span>Staff submit a ticket: “New software request.”</span></li>
+      <li class="card" style="background:var(--bg);border:0"><strong>1 · Request</strong><span>Staff submit a software request in Incident IQ.</span></li>
       <li class="card" style="background:var(--bg);border:0"><strong>2 · Review</strong><span>We check for a signed privacy agreement.</span></li>
       <li class="card" style="background:var(--bg);border:0"><strong>3 · Decide</strong><span>Approved, or we suggest an approved alternative.</span></li>
       <li class="card" style="background:var(--bg);border:0"><strong>4 · Roll out</strong><span>Added to devices and listed on our public app list.</span></li>
     </ol>
     <div style="background:var(--green-lt);border-radius:12px;padding:18px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between"><p style="margin:0;flex:1 1 300px;color:var(--ink-2)"><strong>See every app we use and its privacy status.</strong> Our public app list shows each approved tool and whether a data privacy agreement is in place.</p><a class="btn btn-green" data-approved-apps href="#">View approved apps</a></div>
-    <a href="ticket.html?cat=software" style="font-weight:600;font-size:15px">Staff: request new software (ticket) →</a>
+    <a href="https://marengo165.incidentiq.com/" target="_blank" rel="noopener" style="font-weight:600;font-size:15px">Staff: request new software in Incident IQ →</a>
   </section>
   <section class="card" aria-labelledby="rights" style="display:flex;flex-direction:column;gap:14px">
     <h2 id="rights" class="eyebrow" style="margin:0">Parent &amp; guardian data rights</h2>
