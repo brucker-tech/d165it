@@ -214,7 +214,16 @@
     var desc = $('[name=description]', form);
     desc.addEventListener('input', function () { $('[data-count]', form).textContent = desc.value.length; });
     $('[data-back]', form).addEventListener('click', function () { step--; paint(); form.scrollIntoView({ block: 'start' }); });
+    var staffEmail = $('[data-no-staff-email]', form), staffMsg = $('[data-staff-email-msg]', form);
+    var checkStaff = function () {
+      var isStaff = /@marengo165\.org\s*$/i.test(staffEmail.value);
+      staffEmail.setCustomValidity(isStaff ? 'District staff: please use Incident IQ.' : '');
+      staffMsg.hidden = !isStaff;
+      return isStaff;
+    };
+    if (staffEmail) staffEmail.addEventListener('input', checkStaff);
     var valid = function () {
+      if (staffEmail && checkStaff() && step === 1) { staffEmail.focus(); return false; }
       var bad = $$('[data-step="' + step + '"] [required]', form).filter(function (i) { return !i.checkValidity(); });
       if (bad.length) { bad[0].reportValidity(); return false; } return true;
     };
