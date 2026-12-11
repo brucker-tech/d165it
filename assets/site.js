@@ -214,22 +214,66 @@
     var desc = $('[name=description]', form);
     desc.addEventListener('input', function () { $('[data-count]', form).textContent = desc.value.length; });
     $('[data-back]', form).addEventListener('click', function () { step--; paint(); form.scrollIntoView({ block: 'start' }); });
-    var staffEmail = $('[data-no-staff-email]', form), staffMsg = $('[data-staff-email-msg]', form);
-    var checkStaff = function () {
-      var isStaff = /@marengo165\.org\s*$/i.test(staffEmail.value);
-      staffEmail.setCustomValidity(isStaff ? 'District staff: please use Incident IQ.' : '');
-      staffMsg.hidden = !isStaff;
-      return isStaff;
+    // Email rules: student IDs (digits) @marengo165.org are allowed; any other
+    // @marengo165.org address is staff and goes to Incident IQ; every other domain
+    // must have a real mail server (MX record), so test@test.com is rejected.
+    var emailEl = $('[data-no-staff-email]', form), emailMsg = $('[data-staff-email-msg]', form);
+    var IIQ_LINK = ' <a href="' + esc((C.tickets || {}).portal || 'https://marengo165.incidentiq.com/') + '" target="_blank" rel="noopener">Incident IQ</a>';
+    var emailErr = function (html) {
+      emailEl.setCustomValidity(html ? 'Check your email address.' : '');
+      emailMsg.hidden = !html; if (html) emailMsg.innerHTML = html;
+      return !html;
     };
-    if (staffEmail) staffEmail.addEventListener('input', checkStaff);
+    var mxCache = {};
+    var hasMailServer = function (domain) {
+      if (mxCache[domain] !== undefined) return Promise.resolve(mxCache[domain]);
+      return fetch('https://dns.google/resolve?name=' + encodeURIComponent(domain) + '&type=MX')
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          var ok = j.Status === 0 && (j.Answer || []).some(function (a) { return a.type === 15 && !/\s\.?$/.test(a.data.trim()) && a.data.trim() !== '0 .'; });
+          mxCache[domain] = ok; return ok;
+        })
+        .catch(function () { return true; });   // lookup unavailable: don't block the person
+    };
+    var checkEmailSync = function () {
+      var v = emailEl.value.trim().toLowerCase(), m = v.match(/^([^\s@]+)@([a-z0-9.-]+\.[a-z]{2,})$/);
+      if (!v) return emailErr('');
+      if (!m) return emailErr('Enter a full email address, like name@gmail.com.');
+      if (m[2] === 'marengo165.org') {
+        if (/^\d+$/.test(m[1])) { var role = $('[name=role]', form); if (role.value !== 'Student') { role.value = 'Student'; paint(); } return emailErr(''); }
+        return emailErr('District staff emails (@marengo165.org) can\'t be used here. Please submit your ticket in' + IIQ_LINK + '.');
+      }
+      return emailErr('');
+    };
+    var checkEmail = function () {
+      if (!checkEmailSync()) return Promise.resolve(false);
+      var domain = emailEl.value.trim().toLowerCase().split('@')[1];
+      if (domain === 'marengo165.org') return Promise.resolve(true);
+      return hasMailServer(domain).then(function (ok) {
+        return ok ? true : emailErr('We can\'t deliver email to “' + esc(domain) + '”. Please use a real email address so we can reply.');
+      });
+    };
+    if (emailEl) {
+      emailEl.addEventListener('input', function () { if (!emailMsg.hidden) checkEmailSync(); });
+      emailEl.addEventListener('blur', checkEmail);
+    }
     var valid = function () {
-      if (staffEmail && checkStaff() && step === 1) { staffEmail.focus(); return false; }
+      if (step === 1 && emailEl) checkEmailSync();
       var bad = $$('[data-step="' + step + '"] [required]', form).filter(function (i) { return !i.checkValidity(); });
       if (bad.length) { bad[0].reportValidity(); return false; } return true;
     };
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!valid()) return;
+      if (step === 1 && emailEl) {
+        var nb = $('[data-next]', form); nb.disabled = true;
+        checkEmail().then(function (ok) {
+          nb.disabled = false;
+          if (!ok) { emailEl.focus(); return; }
+          step++; paint(); form.scrollIntoView({ block: 'start' });
+        });
+        return;
+      }
       if (step < 3) { step++; paint(); form.scrollIntoView({ block: 'start' }); return; }
       var fd = {}; $$('input,select,textarea', form).forEach(function (i) { if (i.name && i.type !== 'file') fd[i.name] = i.value; });
       fd.category = $('[data-cat="' + data.cat + '"]', form).textContent.trim(); fd.queue = queues[data.cat]; fd.urgency = urgName[data.urg];
