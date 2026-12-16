@@ -7,7 +7,7 @@ def _v(rel):
     # Short content hash so browsers fetch the new file as soon as it changes.
     with open(os.path.join(HERE, rel), 'rb') as f:
         return hashlib.md5(f.read()).hexdigest()[:8]
-V_CSS, V_CFG, V_JS = _v('assets/site.css'), _v('assets/config.js'), _v('assets/site.js')
+V_CSS, V_CFG, V_JS, V_REG = _v('assets/site.css'), _v('assets/config.js'), _v('assets/site.js'), _v('assets/registration.js')
 
 NAV = [('home', 'Home', 'index.html'), ('status', 'Status', 'status.html'), ('help', 'Quick fixes', 'help.html'),
        ('track', 'Track a ticket', 'track.html'), ('devices', 'Devices & fees', 'devices.html'), ('recovery', 'Device recovery', 'recovery.html'), ('safety', 'Safety & policies', 'safety.html')]
@@ -456,6 +456,60 @@ WARRANTY = f'''
 </div>
 '''
 
+REG_PAGE = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Registration · Marengo Union Elementary CSD #165</title>
+<meta name="description" content="Register your student for Marengo Union Elementary CSD #165: new students, kindergarten and returning students.">
+<link rel="icon" href="assets/district-logo.png">
+<link rel="stylesheet" href="assets/site.css?v={V_CSS}">
+<script src="assets/config.js?v={V_CFG}"></script>
+<script src="assets/site.js?v={V_JS}" defer></script>
+<script src="assets/registration.js?v={V_REG}" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><div class="wrap"><strong>MARENGO UNION ELEMENTARY CSD #165</strong><span>Student Services &amp; Registration · (815) 568-8323</span></div></div>
+<header class="reg-head"><div class="wrap"><img src="assets/district-logo.png" alt="" width="36" height="36" style="border-radius:50%;background:#fff"><span class="t">District 165 <span>Registration</span></span></div></header>
+<main id="main"><div class="page"><div class="wrap" style="max-width:1180px;display:flex;flex-direction:column;gap:26px">
+
+  <section class="reg-top" aria-labelledby="regh">
+    <div class="card reg-hero" style="padding:clamp(22px,4vw,34px)">
+      <p class="eyebrow" style="margin:0">Student registration</p>
+      <h1 id="regh">Register your student for District 165</h1>
+      <p class="lede" style="margin:0;font-size:17px">New to the district, starting kindergarten, or coming back next year? Start here. Registration is completed online in Skyward Family Access.</p>
+      <div class="reg-btns" data-reg-btns></div>
+    </div>
+    <aside class="reg-side" aria-label="Announcements" data-reg-ann></aside>
+  </section>
+
+  <section aria-labelledby="who" style="display:flex;flex-direction:column;gap:12px">
+    <h2 id="who" class="eyebrow" style="margin:0">Which one are you?</h2>
+    <div class="grid" style="--min:280px">
+      <div class="card" style="display:flex;flex-direction:column;gap:8px"><h3 style="margin:0">New to District 165</h3><p style="margin:0">Request a Family Access account, then complete the New Student Enrollment form.</p><a data-reg-new href="#" target="_blank" rel="noopener" style="margin-top:auto;font-weight:700">Start new student enrollment →</a></div>
+      <div class="card" style="display:flex;flex-direction:column;gap:8px"><h3 style="margin:0">Starting kindergarten</h3><p style="margin:0">Enrolling a child for kindergarten for the first time? Start with New Student Enrollment.</p><a data-reg-new href="#" target="_blank" rel="noopener" style="margin-top:auto;font-weight:700">Kindergarten registration →</a></div>
+      <div class="card" style="display:flex;flex-direction:column;gap:8px"><h3 style="margin:0">Returning student</h3><p style="margin:0">Already have an account? Sign in to Family Access and complete annual registration when it opens.</p><a data-reg-ret href="#" target="_blank" rel="noopener" style="margin-top:auto;font-weight:700">Sign in to Family Access →</a></div>
+    </div>
+  </section>
+
+  <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+    <section class="card" aria-labelledby="kd" style="flex:1 1 440px;min-width:0"><h2 id="kd" class="eyebrow" style="margin:0 0 6px">Key dates</h2><ul class="reg-dates" data-reg-dates></ul></section>
+    <section class="card" aria-labelledby="wb" style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:12px"><h2 id="wb" class="eyebrow" style="margin:0">What you'll need (new students)</h2><ul class="reg-checks" data-reg-checks></ul>
+      <p style="margin:0;background:var(--bg);border-radius:10px;padding:12px 14px;font-size:15px"><strong>How it works:</strong> request an account by completing the required fields, sign in to the secure New Student Enrollment system, then complete the form and upload your documents.</p></section>
+  </div>
+
+  <section aria-labelledby="hp" style="display:flex;flex-direction:column;gap:12px">
+    <h2 id="hp" class="eyebrow" style="margin:0">Questions? We're here to help</h2>
+    <div class="grid" style="--min:280px"><div style="display:contents" data-reg-contacts></div>
+      <div class="reg-office"><strong>District Office</strong><span>816 E. Grant Hwy., Marengo, IL 60152</span><span>Phone (815) 568-8323 · Fax (815) 568-8367</span></div></div>
+  </section>
+</div></div></main>
+</body>
+</html>
+"""
+
 PAGES = [('index.html', 'home', 'Home', 'District 165 Technology — who we are, what we do, and how to get help.', HOME),
          ('status.html', 'status', 'System status', 'Status of District 165 technology services.', STATUS),
          ('help.html', 'help', 'Quick fixes', 'Fixes for common technology problems.', HELP),
@@ -469,4 +523,6 @@ PAGES = [('index.html', 'home', 'Home', 'District 165 Technology — who we are,
 for fn, key, title, desc, body in PAGES:
     with open(os.path.join(HERE, fn), 'w') as f:
         f.write(page(key, title, desc, body))
-print('built', len(PAGES), 'pages')
+with open(os.path.join(HERE, 'registration.html'), 'w') as f:
+    f.write(REG_PAGE)
+print('built', len(PAGES) + 1, 'pages')
