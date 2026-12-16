@@ -20,8 +20,8 @@
       { type: 'Checklist', label: 'A valid email address', link: 'https://accounts.google.com/signin' }
     ],
     contacts: [
-      { name: 'Kathy Burns', role: 'Database Specialist · Student Services & Registration', phone: '815-568-8323', email: 'kburns@marengo165.org' },
-      { name: 'Olivia Leidig', role: 'District Office Assistant · Student Services & Registration', phone: '815-568-8323', email: 'oleidig@marengo165.org' }
+      { name: 'Olivia Leidig', role: 'District Office Assistant · Student Services & Registration', phone: '815-568-8323', email: 'oleidig@marengo165.org' },
+      { name: 'Kathy Burns', role: 'Database Specialist · Student Services & Registration', phone: '815-568-8323', email: 'kburns@marengo165.org' }
     ]
   };
   var TONE = { 'open': 'open', 'coming soon': 'soon', 'closed': 'closed' };
