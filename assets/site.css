@@ -187,3 +187,40 @@ html.embedded .topbar { display: none; }
 .faq summary::after { content: "+"; position: absolute; right: 4px; top: 12px; font-size: 20px; color: var(--green); }
 .faq[open] summary::after { content: "–"; }
 .faq p { margin: 0 0 16px; color: var(--ink-3); line-height: 1.65; }
+
+/* ---- Registration page ---- */
+.reg-head { background: #111820; }
+.reg-head .wrap { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 14px; padding-bottom: 14px; }
+.reg-head .t { color: #fff; font-weight: 800; font-size: 18px; }
+.reg-head .t span { color: #A8D5A8; }
+html.embedded .reg-head { display: none; }
+.reg-top { display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch; }
+.reg-hero { flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.reg-hero h1 { font-size: clamp(30px, 4.5vw, 44px); line-height: 1.1; margin: 0; }
+.reg-side { flex: 1 1 300px; display: flex; flex-direction: column; gap: 12px; }
+.reg-ann { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
+.reg-ann strong { color: var(--ink); font-size: 17px; }
+.reg-ann span { color: var(--ink-3); font-size: 15px; line-height: 1.5; }
+.reg-tag { align-self: flex-start; font-size: 12px !important; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
+.reg-tag.open { background: #E3F2E5; color: #1F6B2D !important; }
+.reg-tag.soon { background: #FFF1C9; color: #7A5300 !important; }
+.reg-tag.closed { background: #EEF0ED; color: #4A535C !important; }
+.reg-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.reg-dates, .reg-checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.reg-dates li { display: flex; gap: 16px; align-items: flex-start; padding: 12px 0; border-top: 1px solid var(--line); }
+.reg-dates li > span:last-child { display: flex; flex-direction: column; gap: 2px; }
+.reg-dates li > span:last-child span { color: var(--ink-4); font-size: 14px; }
+.reg-chip { flex: none; width: 64px; text-align: center; background: var(--green-lt); border-radius: 10px; padding: 8px 0; display: flex; flex-direction: column; }
+.reg-chip small { font-size: 12px; font-weight: 800; color: var(--green-dk); }
+.reg-chip b { font-size: 20px; color: var(--ink); line-height: 1.2; }
+.reg-checks { gap: 10px; }
+.reg-checks li { display: flex; gap: 12px; align-items: flex-start; }
+.reg-checks svg { flex: none; color: var(--green); }
+.reg-checks .sub { display: block; font-size: 14px; color: var(--ink-4); }
+.reg-person { display: flex; gap: 16px; align-items: center; }
+.reg-person > span:last-child { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-size: 14px; color: var(--ink-4); }
+.reg-person strong { color: var(--ink); font-size: 17px; }
+.reg-person a { font-weight: 600; font-size: 15px; overflow-wrap: anywhere; }
+.reg-ini { flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--green-lt); color: var(--green-dk); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; }
+.reg-office { background: #111820; color: #DDE3E8; border-radius: var(--radius); padding: 20px 22px; display: flex; flex-direction: column; gap: 4px; font-size: 15px; }
+.reg-office strong { color: #fff; font-size: 17px; }
