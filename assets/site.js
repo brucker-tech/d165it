@@ -319,6 +319,16 @@
     var wEmail = $('[data-w-email]', wf), wMsg = $('[data-w-email-msg]', wf), wErr = $('[data-error]', wf);
     var wThanks = $('[data-w-thanks]'), wBtn = $('[data-submit]', wf);
     $$('[data-pay-link]').forEach(function (a) { a.href = (C.links || {}).warrantyPayment || '#'; });
+    // Enrollment window
+    var wcfg = C.warranty || {}, today = new Date(), pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var ymd = today.getFullYear() + '-' + pad(today.getMonth() + 1) + '-' + pad(today.getDate());
+    var fmt = function (d) { var p = d.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString([], { month: 'long', day: 'numeric', year: 'numeric' }); };
+    var preview = /[?&]preview=1/.test(location.search);
+    if (!preview && wcfg.open && wcfg.close && (ymd < wcfg.open || ymd > wcfg.close)) {
+      wf.hidden = true; var cl = $('[data-w-closed]'); cl.hidden = false;
+      if (ymd < wcfg.open) { $('[data-w-closed-title]').textContent = 'Enrollment opens ' + fmt(wcfg.open); $('[data-w-closed-msg]').textContent = 'The ' + (wcfg.schoolYear || '') + ' enrollment form will be available here from ' + fmt(wcfg.open) + ' through ' + fmt(wcfg.close) + '.'; }
+      else { $('[data-w-closed-title]').textContent = 'Enrollment is closed'; $('[data-w-closed-msg]').textContent = 'The ' + (wcfg.schoolYear || '') + ' enrollment window ended ' + fmt(wcfg.close) + '. Questions? Call ' + ct.phone + '.'; }
+    }
     var wSetEmail = function (msg) { wEmail.setCustomValidity(msg ? 'Check your email address.' : ''); wMsg.hidden = !msg; wMsg.textContent = msg || ''; return !msg; };
     var wCheckEmail = function () {
       var v = wEmail.value.trim().toLowerCase(), m = v.match(/^[^\s@]+@([a-z0-9.-]+\.[a-z]{2,})$/);
@@ -341,6 +351,7 @@
       wCheckEmail().then(function (ok) {
         if (!ok) { wEmail.focus(); return false; }
         var fd = {}; $$('input,select', wf).forEach(function (i) { if (i.name) fd[i.name] = i.type === 'checkbox' ? (i.checked ? 'Yes' : 'No') : i.value.trim(); });
+        if (!fd.asset) fd.asset = 'Not provided';
         var tk = C.tickets || {};
         if (!tk.endpoint) throw new Error('no endpoint');
         wBtn.textContent = 'Sending…';

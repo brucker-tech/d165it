@@ -180,3 +180,10 @@ table.fees td:last-child { text-align: right; font-weight: 700; }
 
 /* Embedded in Edlio: tighten chrome */
 html.embedded .topbar { display: none; }
+
+.faq { border-top: 1px solid var(--line); }
+.faq summary { cursor: pointer; list-style: none; padding: 14px 28px 14px 0; font-weight: 700; color: var(--ink); position: relative; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 4px; top: 12px; font-size: 20px; color: var(--green); }
+.faq[open] summary::after { content: "–"; }
+.faq p { margin: 0 0 16px; color: var(--ink-3); line-height: 1.65; }

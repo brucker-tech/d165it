@@ -54,6 +54,10 @@ window.D165 = {
     sla: { low: "", normal: "", high: "" }   // e.g. "Within 2 school days"
   },
 
+  // Chromebook warranty enrollment window (form is open only between these dates, Central time).
+  // Update each school year. Add ?preview=1 to warranty.html to test the form outside the window.
+  warranty: { open: "2027-01-04", close: "2027-01-29", schoolYear: "2026–27" },
+
   links: {
     warrantyPayment: "https://osp.osmsinc.com/marengo165",   // payment site shown after a warranty enrollment
     resourceRequest: "https://sdpc.a4l.org/new_request.php?districtID=6372",
