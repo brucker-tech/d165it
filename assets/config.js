@@ -48,7 +48,7 @@ window.D165 = {
   // (e.g. a Google Apps Script web app that emails the Incident IQ inbox).
   // With no endpoint, the form opens the user's email app addressed to ticketEmail.
   tickets: {
-    endpoint: "https://script.google.com/macros/s/AKfycbyE5gC3eTmS7zr6bJoNlxv2sQGFemtCpOdPSG0VNjzkwMoQGAyzZ32OhZ7Lm_cwqs7X/exec",
+    endpoint: "https://script.google.com/macros/s/AKfycbzQJIE3gjipm-s51UHDSKFRj-b5yVcvOCbR4oHt4WuBZLcWBYBdka4E20Akcyg9LfUofw/exec",
     ticketEmail: "tickets@marengo165.incidentiq.com",
     portal: "https://marengo165.incidentiq.com/",
     sla: { low: "", normal: "", high: "" }   // e.g. "Within 2 school days"
@@ -56,7 +56,7 @@ window.D165 = {
 
   // Chromebook warranty enrollment window (form is open only between these dates, Central time).
   // Update each school year. Add ?preview=1 to warranty.html to test the form outside the window.
-  warranty: { open: "2027-01-04", close: "2027-01-29", schoolYear: "2026–27" },
+  warranty: { open: "2026-12-16", close: "2027-01-29", schoolYear: "2026–27" },
 
   links: {
     warrantyPayment: "https://marengo.revtrak.net/",   // payment site shown after a warranty enrollment
