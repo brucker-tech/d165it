@@ -313,5 +313,54 @@
     $('[data-again]').addEventListener('click', function () { form.reset(); step = 1; data = { cat: 'device', urg: 'normal' }; form.hidden = false; $('[data-done]').hidden = true; $('[data-count]', form).textContent = 0; paint(); });
     paint();
   }
+  // ---- Chromebook warranty enrollment ----
+  var wf = $('[data-warranty]');
+  if (wf) {
+    var wEmail = $('[data-w-email]', wf), wMsg = $('[data-w-email-msg]', wf), wErr = $('[data-error]', wf);
+    var wThanks = $('[data-w-thanks]'), wBtn = $('[data-submit]', wf);
+    $$('[data-pay-link]').forEach(function (a) { a.href = (C.links || {}).warrantyPayment || '#'; });
+    var wSetEmail = function (msg) { wEmail.setCustomValidity(msg ? 'Check your email address.' : ''); wMsg.hidden = !msg; wMsg.textContent = msg || ''; return !msg; };
+    var wCheckEmail = function () {
+      var v = wEmail.value.trim().toLowerCase(), m = v.match(/^[^\s@]+@([a-z0-9.-]+\.[a-z]{2,})$/);
+      if (!m) return Promise.resolve(wSetEmail('Enter a full email address, like name@gmail.com.'));
+      wSetEmail('');
+      if (m[1] === 'marengo165.org') return Promise.resolve(true);
+      return fetch('https://dns.google/resolve?name=' + encodeURIComponent(m[1]) + '&type=MX').then(function (r) { return r.json(); })
+        .then(function (j) {
+          var ok = j.Status === 0 && (j.Answer || []).some(function (a) { return a.type === 15 && a.data.trim() !== '0 .'; });
+          return ok ? true : wSetEmail('We can’t deliver email to “' + m[1] + '”. Please use a real email address.');
+        }).catch(function () { return true; });
+    };
+    wEmail.addEventListener('input', function () { if (!wMsg.hidden) wSetEmail(''); });
+    wEmail.addEventListener('blur', wCheckEmail);
+    wf.addEventListener('submit', function (e) {
+      e.preventDefault(); wErr.hidden = true;
+      var bad = $$('[required]', wf).filter(function (i) { return !i.checkValidity(); });
+      if (bad.length) { bad[0].reportValidity(); return; }
+      wBtn.disabled = true; wBtn.textContent = 'Checking…';
+      wCheckEmail().then(function (ok) {
+        if (!ok) { wEmail.focus(); return false; }
+        var fd = {}; $$('input,select', wf).forEach(function (i) { if (i.name) fd[i.name] = i.type === 'checkbox' ? (i.checked ? 'Yes' : 'No') : i.value.trim(); });
+        var tk = C.tickets || {};
+        if (!tk.endpoint) throw new Error('no endpoint');
+        wBtn.textContent = 'Sending…';
+        return fetch(tk.endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'warranty', fields: fd }) })
+          .then(function (r) { return r.json(); })
+          .then(function (j) {
+            if (!j || !j.ok) throw new Error((j && j.error) || 'failed');
+            $('[data-w-student]').textContent = fd.student;
+            wThanks.hidden = false; window.scrollTo(0, 0);
+            if (window.parent !== window) window.parent.postMessage({ d165it: 'nav', page: location.pathname }, '*');
+            $('[data-pay-link]', wThanks).focus();
+            return true;
+          });
+      }).catch(function () {
+        wErr.hidden = false;
+        wErr.textContent = 'We couldn’t send that right now. Please try again, or call ' + ct.phone + '.';
+      }).then(function () { wBtn.disabled = false; wBtn.textContent = 'Submit enrollment'; });
+    });
+    $('[data-w-again]').addEventListener('click', function () { wf.reset(); wThanks.hidden = true; window.scrollTo(0, 0); $('[name=student]', wf).focus(); });
+  }
+
   $$('[data-portal]').forEach(function (el) { el.href = (C.tickets || {}).portal || '#'; });
 })();

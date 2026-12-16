@@ -55,6 +55,7 @@ window.D165 = {
   },
 
   links: {
+    warrantyPayment: "https://osp.osmsinc.com/marengo165",   // payment site shown after a warranty enrollment
     resourceRequest: "https://sdpc.a4l.org/new_request.php?districtID=6372",
     approvedApps: "https://insight.lightspeedsystems.app/public-applications/#/b44c769b71ee44faa925d81ceac10595",
     careFlyer: "assets/docs/Taking-Care-of-Your-Chromebook.pdf",
