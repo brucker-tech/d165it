@@ -68,7 +68,7 @@ HOME = f'''
     <a class="tile" href="status.html"><span class="ic" style="color:var(--green)">{icon('<path d="M3 12h4l3-8 4 16 3-8h4"/>')}</span><span class="tt">System status</span><span class="td">Is it just me? Check status for every building.</span></a>
     <a class="tile" href="help.html"><span class="ic" style="color:var(--green)">{icon('<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01"/>')}</span><span class="tt">Quick fixes</span><span class="td">Passwords, Wi-Fi, charging, printing — fix it in minutes.</span></a>
     <a class="tile" href="track.html"><span class="ic" style="color:var(--green)">{icon('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>')}</span><span class="tt">Track a ticket</span><span class="td">See where your request is and add details.</span></a>
-    <a class="tile" href="warranty.html"><span class="ic" style="color:var(--green)">{icon('<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>')}</span><span class="tt">Chromebook warranty</span><span class="td">2026–27 enrollment open Jan 4–29.</span></a>
+    <a class="tile" href="warranty.html"><span class="ic" style="color:var(--green)">{icon('<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>')}</span><span class="tt">Chromebook warranty</span><span class="td">2026–27 enrollment open through Jan 29.</span></a>
     <a class="tile" href="devices.html"><span class="ic" style="color:var(--green)">{icon('<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/>')}</span><span class="tt">Devices &amp; fees</span><span class="td">Chromebook care, loaners, and repair costs.</span></a>
     <a class="tile" href="safety.html"><span class="ic" style="color:var(--green)">{icon('<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/>')}</span><span class="tt">Safety &amp; policies</span><span class="td">Acceptable use, what we monitor, reporting phishing with CyberNut.</span></a>
   </div>
@@ -261,7 +261,7 @@ DEVICES = '''
       </tbody></table>
       <div style="background:var(--green-lt);border-radius:12px;padding:16px 18px">
         <strong style="color:var(--green-dk)">Optional warranty — <span data-fee="warranty"></span> per student</strong>
-        <p style="margin:6px 0 10px;font-size:15px;color:var(--ink-2)">Covers accidental damage, lost or stolen devices, and <strong>one</strong> laptop replacement. 2026–27 enrollment: January 4–29, 2027.</p><a class="btn btn-green" href="warranty.html#enroll">Enroll in the warranty →</a>
+        <p style="margin:6px 0 10px;font-size:15px;color:var(--ink-2)">Covers accidental damage, lost or stolen devices, and <strong>one</strong> laptop replacement. 2026–27 enrollment open through January 29, 2027.</p><a class="btn btn-green" href="warranty.html#enroll">Enroll in the warranty →</a>
       </div>
       <p data-fee-note style="margin:0;font-size:14px;color:var(--ink-4)">Questions or payment plans: call the Technology office.</p>
     </section>
@@ -383,7 +383,7 @@ RECOVERY = '''
 
 
 WARRANTY = f'''
-<div role="alert" style="background:#9B1C1C;color:#fff"><div class="wrap" style="max-width:1100px;padding:14px 20px;font-weight:800;font-size:clamp(15px,2.2vw,18px);line-height:1.45;text-align:center">2026–27 warranty enrollment is open January 4 – January 29, 2027 only. This page is updated each school year for that year's coverage.</div></div>
+<div role="alert" style="background:#9B1C1C;color:#fff"><div class="wrap" style="max-width:1100px;padding:14px 20px;font-weight:800;font-size:clamp(15px,2.2vw,18px);line-height:1.45;text-align:center">2026–27 warranty enrollment is open now through January 29, 2027 only. This page is updated each school year for that year's coverage.</div></div>
 <div class="page"><div class="wrap" style="max-width:1100px"><div class="layout">
   <div class="main" style="display:flex;flex-direction:column;gap:20px">
   <div class="card" style="padding:clamp(20px,4vw,36px);display:flex;flex-direction:column;gap:20px">
@@ -421,9 +421,9 @@ WARRANTY = f'''
 
   <section class="card" aria-labelledby="wfaq" style="padding:clamp(20px,4vw,32px);display:flex;flex-direction:column;gap:6px">
     <h2 id="wfaq" style="font-size:22px;margin:0 0 8px">Frequently asked questions</h2>
-    <details class="faq"><summary>Why is enrollment opening in January?</summary><p>Vendor changes at the start of the year delayed this second enrollment window. We're seeing more broken devices and repair costs keep rising. This year alone, more than 20 families have been charged the full $400 replacement fee, and we want every family to have an affordable alternative.</p></details>
+    <details class="faq"><summary>Why is there a second enrollment window?</summary><p>Vendor changes at the start of the year delayed this second enrollment window. We're seeing more broken devices and repair costs keep rising. This year alone, more than 20 families have been charged the full $400 replacement fee, and we want every family to have an affordable alternative.</p></details>
     <details class="faq"><summary>I signed up for the warranty at the beginning of the year. Do I need to do this again?</summary><p>No. If you enrolled and paid at the start of the 2026–27 school year, your student is already covered.</p></details>
-    <details class="faq"><summary>When does coverage start and end?</summary><p>Coverage runs from January 4 to June 4, 2027 (the end of the school year) and begins only once your payment is received. The warranty must be renewed each school year.</p></details>
+    <details class="faq"><summary>When does coverage start and end?</summary><p>Coverage runs from January 4 to June 4, 2027 (the end of the school year). It begins once your payment is received, or January 4, whichever is later. The warranty must be renewed each school year.</p></details>
     <details class="faq"><summary>What does the warranty cover?</summary><p>Accidental damage, a lost or stolen Chromebook, and one laptop replacement per school year.</p></details>
     <details class="faq"><summary>My student's Chromebook is already damaged. Can I enroll it?</summary><p>Not for that damage. The Chromebook must be in good condition when you enroll; damage that already exists isn't covered and the warranty won't be applied to it.</p></details>
     <details class="faq"><summary>My student received a replacement Chromebook because the old one couldn't be repaired. Can I warranty the replacement?</summary><p>Yes. The replacement device can be enrolled in the warranty.</p></details>
@@ -436,7 +436,7 @@ WARRANTY = f'''
   <aside aria-label="Warranty details" style="display:flex;flex-direction:column;gap:16px">
     <div class="card" style="display:flex;flex-direction:column;gap:8px"><h2 class="eyebrow" style="margin:0">At a glance</h2>
       <p style="margin:0;font-size:15px"><strong>Cost:</strong> <span data-fee="warranty"></span> per student</p>
-      <p style="margin:0;font-size:15px"><strong>Enroll:</strong> Jan 4 – Jan 29, 2027</p>
+      <p style="margin:0;font-size:15px"><strong>Enroll:</strong> now – Jan 29, 2027</p>
       <p style="margin:0;font-size:15px"><strong>Covered:</strong> Jan 4 – Jun 4, 2027</p>
       <p style="margin:0;font-size:15px"><strong>Starts:</strong> when payment is received</p></div>
     <div class="card" style="display:flex;flex-direction:column;gap:10px"><h2 class="eyebrow" style="margin:0">Charges without warranty</h2>
