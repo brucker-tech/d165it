@@ -6,9 +6,9 @@
 <title>Chromebook warranty · D165.IT — District 165 Technology</title>
 <meta name="description" content="Enroll your student in the District 165 Chromebook Warranty Program.">
 <link rel="icon" href="assets/district-logo.png">
-<link rel="stylesheet" href="assets/site.css?v=be206317">
-<script src="assets/config.js?v=35875508"></script>
-<script src="assets/site.js?v=83a2e449" defer></script>
+<link rel="stylesheet" href="assets/site.css?v=87d5383b">
+<script src="assets/config.js?v=1e7cfcdc"></script>
+<script src="assets/site.js?v=d8257aa0" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -21,41 +21,73 @@
 <div class="alert" data-alert hidden role="region" aria-label="Alert"><div class="wrap"><p></p><button type="button" aria-label="Dismiss alert">×</button></div></div>
 <main id="main">
 
+<div role="alert" style="background:#9B1C1C;color:#fff"><div class="wrap" style="max-width:1100px;padding:14px 20px;font-weight:800;font-size:clamp(15px,2.2vw,18px);line-height:1.45;text-align:center">2026–27 warranty enrollment is open January 4 – January 29, 2027 only. This page is updated each school year for that year's coverage.</div></div>
 <div class="page"><div class="wrap" style="max-width:1100px"><div class="layout">
-  <div class="main card" style="padding:clamp(20px,4vw,36px);display:flex;flex-direction:column;gap:22px">
-    <div><h1 style="font-size:clamp(26px,4vw,34px)">Chromebook warranty</h1><p class="lede" style="font-size:16px">Enroll your student in the Chromebook Warranty Program for <strong><span data-fee="warranty"></span></strong>. Coverage applies to your student's Chromebook for the entire school year.</p></div>
+  <div class="main" style="display:flex;flex-direction:column;gap:20px">
+  <div class="card" style="padding:clamp(20px,4vw,36px);display:flex;flex-direction:column;gap:20px">
+    <div>
+      <p class="eyebrow" style="margin:0 0 6px">2026–27 school year</p>
+      <h1 style="font-size:clamp(26px,4vw,36px)">Chromebook Warranty Program</h1>
+      <p class="lede" style="font-size:17px;margin-top:8px">For <strong><span data-fee="warranty"></span></strong>, your student's Chromebook is covered from <strong>January 4 to June 4, 2027</strong> (the end of the school year). The warranty must be renewed each school year.</p>
+    </div>
+    <div style="border:2px solid #9B1C1C;background:#FDE2E2;border-radius:12px;padding:14px 18px;color:#7A1616;font-size:16px"><strong style="font-size:17px">Important: the warranty is not applied until payment is received.</strong><br>After you submit this form, you'll be sent to the payment site to finish your order.</div>
     <div class="grid" style="--min:190px">
-      <div class="card" style="background:var(--bg);border:0"><h3>Accidental damage</h3><p>Accidental breaks or damage throughout the school year.</p></div>
+      <div class="card" style="background:var(--bg);border:0"><h3>Accidental damage</h3><p>Accidental breaks or damage during the coverage period.</p></div>
       <div class="card" style="background:var(--bg);border:0"><h3>Lost or stolen</h3><p>A lost or stolen Chromebook is replaced under the warranty.</p></div>
       <div class="card" style="background:var(--bg);border:0"><h3>One replacement</h3><p>Includes one laptop replacement per school year.</p></div>
     </div>
-    <p style="margin:0;padding:12px 16px;background:#FFF8E1;border-radius:10px;color:#5C4400;font-size:15px"><strong>Two steps:</strong> fill out this form, then complete the payment on the district payment site. Have more than one student? Submit a separate form for each.</p>
+    <p style="margin:0;padding:12px 16px;background:#FFF8E1;border-radius:10px;color:#5C4400;font-size:15px"><strong>Before you enroll:</strong> the Chromebook must be in good working condition. Damage that already exists isn't covered. Already enrolled at the start of the year? You're covered — no need to sign up again.</p>
+
+    <div data-w-closed hidden style="border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--bg)"><h2 style="font-size:20px;margin:0 0 6px" data-w-closed-title></h2><p style="margin:0;color:var(--ink-3)" data-w-closed-msg></p></div>
+
     <form data-warranty novalidate style="display:flex;flex-direction:column;gap:18px">
+      <h2 style="font-size:20px;margin:0">Enrollment form</h2>
       <div class="formgrid">
         <label class="field">Student's full name<input class="input" name="student" required autocomplete="off"></label>
         <label class="field">Student ID number<input class="input" name="studentId" required inputmode="numeric" pattern="[0-9]+" title="Numbers only"></label>
         <label class="field">Grade<select class="input" name="grade" required><option value="">Choose a grade</option><option>Pre-K</option><option>Kindergarten</option><option>1st</option><option>2nd</option><option>3rd</option><option>4th</option><option>5th</option><option>6th</option><option>7th</option><option>8th</option></select></label>
-        <label class="field">Chromebook asset number<input class="input" name="asset" required autocomplete="off"><span style="font-weight:400;font-size:13px;color:var(--ink-4)">On the white label on the bottom of the Chromebook.</span></label>
+        <label class="field">Chromebook asset number <span style="font-weight:400;color:var(--ink-4)">(optional)</span><input class="input" name="asset" autocomplete="off"><span style="font-weight:400;font-size:13px;color:var(--ink-4)">On the white label on the bottom of the Chromebook. Leave blank if you don't know it.</span></label>
         <label class="field">Parent/guardian name<input class="input" name="name" required autocomplete="name"></label>
         <label class="field">Parent/guardian email<input class="input" name="email" type="email" required autocomplete="email" placeholder="name@gmail.com" data-w-email><span class="hint" data-w-email-msg hidden role="alert" style="font-weight:400;font-size:14px;color:#9B1C1C"></span></label>
       </div>
-      <label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink-2)"><input type="checkbox" name="agree" value="Yes" required style="width:20px;height:20px;margin-top:2px;flex:none">I understand the <span data-fee="warranty"></span> warranty fee is paid separately on the district payment site after I submit this form.</label>
+      <label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink-2)"><input type="checkbox" name="agree" value="Yes" required style="width:20px;height:20px;margin-top:2px;flex:none">I understand the <span data-fee="warranty"></span> fee is paid on the district payment site after I submit this form, the warranty isn't applied until payment is received, and my student's Chromebook is in good condition with no existing damage.</label>
       <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <p class="error" data-error hidden role="alert"></p>
-      <div style="display:flex;justify-content:flex-end"><button class="btn btn-green" type="submit" data-submit>Submit enrollment</button></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span style="font-size:14px;color:var(--ink-4)">More than one student? Submit a separate form for each.</span><button class="btn btn-green" type="submit" data-submit>Submit enrollment</button></div>
     </form>
   </div>
-  <aside aria-label="Without the warranty" style="display:flex;flex-direction:column;gap:16px">
+
+  <section class="card" aria-labelledby="wfaq" style="padding:clamp(20px,4vw,32px);display:flex;flex-direction:column;gap:6px">
+    <h2 id="wfaq" style="font-size:22px;margin:0 0 8px">Frequently asked questions</h2>
+    <details class="faq"><summary>Why is enrollment opening in January?</summary><p>Vendor changes at the start of the year delayed this second enrollment window. We're seeing more broken devices and repair costs keep rising. This year alone, more than 20 families have been charged the full $400 replacement fee, and we want every family to have an affordable alternative.</p></details>
+    <details class="faq"><summary>I signed up for the warranty at the beginning of the year. Do I need to do this again?</summary><p>No. If you enrolled and paid at the start of the 2026–27 school year, your student is already covered.</p></details>
+    <details class="faq"><summary>When does coverage start and end?</summary><p>Coverage runs from January 4 to June 4, 2027 (the end of the school year) and begins only once your payment is received. The warranty must be renewed each school year.</p></details>
+    <details class="faq"><summary>What does the warranty cover?</summary><p>Accidental damage, a lost or stolen Chromebook, and one laptop replacement per school year.</p></details>
+    <details class="faq"><summary>My student's Chromebook is already damaged. Can I enroll it?</summary><p>Not for that damage. The Chromebook must be in good condition when you enroll; damage that already exists isn't covered and the warranty won't be applied to it.</p></details>
+    <details class="faq"><summary>My student received a replacement Chromebook because the old one couldn't be repaired. Can I warranty the replacement?</summary><p>Yes. The replacement device can be enrolled in the warranty.</p></details>
+    <details class="faq"><summary>The screen is broken but can be repaired. Can I still enroll?</summary><p>Yes, once the repair is paid for and the Chromebook is restored to good condition, you can enroll that device.</p></details>
+    <details class="faq"><summary>I don't know the Chromebook's asset number.</summary><p>That's fine — it's optional. We'll match the device using your student's name and ID.</p></details>
+    <details class="faq"><summary>How do I pay?</summary><p>After you submit the form, select <strong>Continue to payment</strong> to finish on the district payment site. The warranty is not applied until payment is received.</p></details>
+    <details class="faq"><summary>What happens if I don't enroll?</summary><p>Families pay the standard charges: <span data-fee="screen"></span> for a broken screen, <span data-fee="charger"></span> for a lost or broken charger, and <span data-fee="device"></span> for a full replacement.</p></details>
+  </section>
+  </div>
+  <aside aria-label="Warranty details" style="display:flex;flex-direction:column;gap:16px">
+    <div class="card" style="display:flex;flex-direction:column;gap:8px"><h2 class="eyebrow" style="margin:0">At a glance</h2>
+      <p style="margin:0;font-size:15px"><strong>Cost:</strong> <span data-fee="warranty"></span> per student</p>
+      <p style="margin:0;font-size:15px"><strong>Enroll:</strong> Jan 4 – Jan 29, 2027</p>
+      <p style="margin:0;font-size:15px"><strong>Covered:</strong> Jan 4 – Jun 4, 2027</p>
+      <p style="margin:0;font-size:15px"><strong>Starts:</strong> when payment is received</p></div>
     <div class="card" style="display:flex;flex-direction:column;gap:10px"><h2 class="eyebrow" style="margin:0">Charges without warranty</h2>
       <table class="fees"><tbody><tr><td>Broken screen</td><td data-fee="screen"></td></tr><tr><td>Lost or broken charger</td><td data-fee="charger"></td></tr><tr><td>Full replacement</td><td data-fee="device"></td></tr></tbody></table>
       <a href="devices.html" style="font-weight:600;font-size:15px">Device care and fees →</a></div>
     <div class="card"><p style="margin:0;font-size:15px;color:var(--ink-3)">Questions? Call <a data-phone href="#"></a>.</p></div>
   </aside>
 </div></div></div>
-<div data-w-thanks hidden style="position:absolute;inset:0;z-index:50;background:rgba(17,24,39,.55);display:flex;justify-content:center;align-items:flex-start;padding:40px 16px">
+<div data-w-thanks hidden style="position:fixed;inset:0;z-index:50;background:rgba(17,24,39,.55);display:flex;justify-content:center;align-items:flex-start;padding:40px 16px">
   <div role="dialog" aria-modal="true" aria-labelledby="wt" class="card" style="max-width:480px;width:100%;padding:28px;display:flex;flex-direction:column;gap:14px;text-align:center">
     <h2 id="wt" style="color:var(--green-dk);font-size:26px;margin:0">Thank you!</h2>
-    <p style="margin:0;font-size:16px;color:var(--ink-2)">Your warranty form for <strong data-w-student></strong> was received. <strong>Please continue to the payment site to complete your order.</strong> Coverage isn't complete until payment is made.</p>
+    <p style="margin:0;font-size:16px;color:var(--ink-2)">Your warranty form for <strong data-w-student></strong> was received. <strong>Please continue to the payment site to complete your order.</strong></p>
+    <p style="margin:0;font-size:15px;color:#9B1C1C;font-weight:700">The warranty is not applied until payment is received.</p>
     <a class="btn btn-green" data-pay-link href="#" target="_blank" rel="noopener" style="font-size:17px">Continue to payment →</a>
     <button type="button" class="btn btn-outline" data-w-again>Enroll another student</button>
   </div>
