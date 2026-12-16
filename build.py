@@ -68,6 +68,7 @@ HOME = f'''
     <a class="tile" href="status.html"><span class="ic" style="color:var(--green)">{icon('<path d="M3 12h4l3-8 4 16 3-8h4"/>')}</span><span class="tt">System status</span><span class="td">Is it just me? Check status for every building.</span></a>
     <a class="tile" href="help.html"><span class="ic" style="color:var(--green)">{icon('<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01"/>')}</span><span class="tt">Quick fixes</span><span class="td">Passwords, Wi-Fi, charging, printing — fix it in minutes.</span></a>
     <a class="tile" href="track.html"><span class="ic" style="color:var(--green)">{icon('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>')}</span><span class="tt">Track a ticket</span><span class="td">See where your request is and add details.</span></a>
+    <a class="tile" href="warranty.html"><span class="ic" style="color:var(--green)">{icon('<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>')}</span><span class="tt">Chromebook warranty</span><span class="td">Enroll your student for the school year.</span></a>
     <a class="tile" href="devices.html"><span class="ic" style="color:var(--green)">{icon('<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/>')}</span><span class="tt">Devices &amp; fees</span><span class="td">Chromebook care, loaners, and repair costs.</span></a>
     <a class="tile" href="safety.html"><span class="ic" style="color:var(--green)">{icon('<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/>')}</span><span class="tt">Safety &amp; policies</span><span class="td">Acceptable use, what we monitor, reporting phishing with CyberNut.</span></a>
   </div>
@@ -260,7 +261,7 @@ DEVICES = '''
       </tbody></table>
       <div style="background:var(--green-lt);border-radius:12px;padding:16px 18px">
         <strong style="color:var(--green-dk)">Optional warranty — <span data-fee="warranty"></span> per school year</strong>
-        <p style="margin:6px 0 0;font-size:15px;color:var(--ink-2)">Covers breaks and <strong>one</strong> laptop replacement per school year.</p>
+        <p style="margin:6px 0 10px;font-size:15px;color:var(--ink-2)">Covers accidental damage, lost or stolen devices, and <strong>one</strong> laptop replacement per school year.</p><a class="btn btn-green" href="warranty.html">Enroll in the warranty →</a>
       </div>
       <p data-fee-note style="margin:0;font-size:14px;color:var(--ink-4)">Questions or payment plans: call the Technology office.</p>
     </section>
@@ -380,12 +381,56 @@ RECOVERY = '''
 </div></div>
 '''
 
+
+WARRANTY = f'''
+<div class="page"><div class="wrap" style="max-width:1100px"><div class="layout">
+  <div class="main card" style="padding:clamp(20px,4vw,36px);display:flex;flex-direction:column;gap:22px">
+    <div><h1 style="font-size:clamp(26px,4vw,34px)">Chromebook warranty</h1><p class="lede" style="font-size:16px">Enroll your student in the Chromebook Warranty Program for <strong><span data-fee="warranty"></span></strong>. Coverage applies to your student's Chromebook for the entire school year.</p></div>
+    <div class="grid" style="--min:190px">
+      <div class="card" style="background:var(--bg);border:0"><h3>Accidental damage</h3><p>Accidental breaks or damage throughout the school year.</p></div>
+      <div class="card" style="background:var(--bg);border:0"><h3>Lost or stolen</h3><p>A lost or stolen Chromebook is replaced under the warranty.</p></div>
+      <div class="card" style="background:var(--bg);border:0"><h3>One replacement</h3><p>Includes one laptop replacement per school year.</p></div>
+    </div>
+    <p style="margin:0;padding:12px 16px;background:#FFF8E1;border-radius:10px;color:#5C4400;font-size:15px"><strong>Two steps:</strong> fill out this form, then complete the payment on the district payment site. Have more than one student? Submit a separate form for each.</p>
+    <form data-warranty novalidate style="display:flex;flex-direction:column;gap:18px">
+      <div class="formgrid">
+        <label class="field">Student's full name<input class="input" name="student" required autocomplete="off"></label>
+        <label class="field">Student ID number<input class="input" name="studentId" required inputmode="numeric" pattern="[0-9]+" title="Numbers only"></label>
+        <label class="field">Grade<select class="input" name="grade" required><option value="">Choose a grade</option><option>Pre-K</option><option>Kindergarten</option><option>1st</option><option>2nd</option><option>3rd</option><option>4th</option><option>5th</option><option>6th</option><option>7th</option><option>8th</option></select></label>
+        <label class="field">Chromebook asset number<input class="input" name="asset" required autocomplete="off"><span style="font-weight:400;font-size:13px;color:var(--ink-4)">On the white label on the bottom of the Chromebook.</span></label>
+        <label class="field">Parent/guardian name<input class="input" name="name" required autocomplete="name"></label>
+        <label class="field">Parent/guardian email<input class="input" name="email" type="email" required autocomplete="email" placeholder="name@gmail.com" data-w-email><span class="hint" data-w-email-msg hidden role="alert" style="font-weight:400;font-size:14px;color:#9B1C1C"></span></label>
+      </div>
+      <label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink-2)"><input type="checkbox" name="agree" value="Yes" required style="width:20px;height:20px;margin-top:2px;flex:none">I understand the <span data-fee="warranty"></span> warranty fee is paid separately on the district payment site after I submit this form.</label>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <p class="error" data-error hidden role="alert"></p>
+      <div style="display:flex;justify-content:flex-end"><button class="btn btn-green" type="submit" data-submit>Submit enrollment</button></div>
+    </form>
+  </div>
+  <aside aria-label="Without the warranty" style="display:flex;flex-direction:column;gap:16px">
+    <div class="card" style="display:flex;flex-direction:column;gap:10px"><h2 class="eyebrow" style="margin:0">Charges without warranty</h2>
+      <table class="fees"><tbody><tr><td>Broken screen</td><td data-fee="screen"></td></tr><tr><td>Lost or broken charger</td><td data-fee="charger"></td></tr><tr><td>Full replacement</td><td data-fee="device"></td></tr></tbody></table>
+      <a href="devices.html" style="font-weight:600;font-size:15px">Device care and fees →</a></div>
+    <div class="card"><p style="margin:0;font-size:15px;color:var(--ink-3)">Questions? Call <a data-phone href="#"></a>.</p></div>
+  </aside>
+</div></div></div>
+<div data-w-thanks hidden style="position:fixed;inset:0;z-index:50;background:rgba(17,24,39,.55);display:flex;justify-content:center;align-items:flex-start;padding:40px 16px">
+  <div role="dialog" aria-modal="true" aria-labelledby="wt" class="card" style="max-width:480px;width:100%;padding:28px;display:flex;flex-direction:column;gap:14px;text-align:center">
+    <h2 id="wt" style="color:var(--green-dk);font-size:26px;margin:0">Thank you!</h2>
+    <p style="margin:0;font-size:16px;color:var(--ink-2)">Your warranty form for <strong data-w-student></strong> was received. <strong>Please continue to the payment site to complete your order.</strong> Coverage isn't complete until payment is made.</p>
+    <a class="btn btn-green" data-pay-link href="#" target="_blank" rel="noopener" style="font-size:17px">Continue to payment →</a>
+    <button type="button" class="btn btn-outline" data-w-again>Enroll another student</button>
+  </div>
+</div>
+'''
+
 PAGES = [('index.html', 'home', 'Home', 'District 165 Technology — who we are, what we do, and how to get help.', HOME),
          ('status.html', 'status', 'System status', 'Status of District 165 technology services.', STATUS),
          ('help.html', 'help', 'Quick fixes', 'Fixes for common technology problems.', HELP),
          ('ticket.html', 'ticket', 'Submit a ticket', 'Send a support request to D165 Technology.', TICKET),
          ('track.html', 'track', 'Track a ticket', 'Check the status of your technology support tickets.', TRACK),
          ('devices.html', 'devices', 'Devices & fees', 'Chromebook care, loaners, and repair fees.', DEVICES),
+         ('warranty.html', 'devices', 'Chromebook warranty', 'Enroll your student in the District 165 Chromebook Warranty Program.', WARRANTY),
          ('recovery.html', 'recovery', 'Device recovery & reporting', 'Found a District 165 device, or need to report one lost or stolen.', RECOVERY),
          ('safety.html', 'safety', 'Safety & policies', 'Acceptable use, monitoring, phishing, and student data privacy.', SAFETY)]
 
