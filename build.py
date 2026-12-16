@@ -261,7 +261,7 @@ DEVICES = '''
       </tbody></table>
       <div style="background:var(--green-lt);border-radius:12px;padding:16px 18px">
         <strong style="color:var(--green-dk)">Optional warranty — <span data-fee="warranty"></span> per student</strong>
-        <p style="margin:6px 0 10px;font-size:15px;color:var(--ink-2)">Covers accidental damage, lost or stolen devices, and <strong>one</strong> laptop replacement. 2026–27 enrollment: January 4–29, 2027.</p><a class="btn btn-green" href="warranty.html">Enroll in the warranty →</a>
+        <p style="margin:6px 0 10px;font-size:15px;color:var(--ink-2)">Covers accidental damage, lost or stolen devices, and <strong>one</strong> laptop replacement. 2026–27 enrollment: January 4–29, 2027.</p><a class="btn btn-green" href="warranty.html#enroll">Enroll in the warranty →</a>
       </div>
       <p data-fee-note style="margin:0;font-size:14px;color:var(--ink-4)">Questions or payment plans: call the Technology office.</p>
     </section>
@@ -402,7 +402,7 @@ WARRANTY = f'''
 
     <div data-w-closed hidden style="border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--bg)"><h2 style="font-size:20px;margin:0 0 6px" data-w-closed-title></h2><p style="margin:0;color:var(--ink-3)" data-w-closed-msg></p></div>
 
-    <form data-warranty novalidate style="display:flex;flex-direction:column;gap:18px">
+    <form id="enroll" data-warranty novalidate style="scroll-margin-top:20px;display:flex;flex-direction:column;gap:18px">
       <h2 style="font-size:20px;margin:0">Enrollment form</h2>
       <div class="formgrid">
         <label class="field">Student's full name<input class="input" name="student" required autocomplete="off"></label>
@@ -412,7 +412,7 @@ WARRANTY = f'''
         <label class="field">Parent/guardian name<input class="input" name="name" required autocomplete="name"></label>
         <label class="field">Parent/guardian email<input class="input" name="email" type="email" required autocomplete="email" placeholder="name@gmail.com" data-w-email><span class="hint" data-w-email-msg hidden role="alert" style="font-weight:400;font-size:14px;color:#9B1C1C"></span></label>
       </div>
-      <label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink-2)"><input type="checkbox" name="agree" value="Yes" required style="width:20px;height:20px;margin-top:2px;flex:none">I understand the <span data-fee="warranty"></span> fee is paid on the district payment site after I submit this form, the warranty isn't applied until payment is received, and my student's Chromebook is in good condition with no existing damage.</label>
+      <label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink-2)"><input type="checkbox" name="agree" value="Yes" required style="width:20px;height:20px;margin-top:2px;flex:none"><span>I understand the <span data-fee="warranty"></span> fee is paid on the district payment site after I submit this form, the warranty isn't applied until payment is received, and my student's Chromebook is in good condition with no existing damage.</span></label>
       <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <p class="error" data-error hidden role="alert"></p>
       <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span style="font-size:14px;color:var(--ink-4)">More than one student? Submit a separate form for each.</span><button class="btn btn-green" type="submit" data-submit>Submit enrollment</button></div>
