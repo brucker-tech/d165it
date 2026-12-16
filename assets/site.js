@@ -324,9 +324,11 @@
     var ymd = today.getFullYear() + '-' + pad(today.getMonth() + 1) + '-' + pad(today.getDate());
     var fmt = function (d) { var p = d.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString([], { month: 'long', day: 'numeric', year: 'numeric' }); };
     var preview = /[?&]preview=1/.test(location.search);
-    if (!preview && wcfg.open && wcfg.close && (ymd < wcfg.open || ymd > wcfg.close)) {
-      wf.hidden = true; var cl = $('[data-w-closed]'); cl.hidden = false;
-      if (ymd < wcfg.open) { $('[data-w-closed-title]').textContent = 'Enrollment opens ' + fmt(wcfg.open); $('[data-w-closed-msg]').textContent = 'The ' + (wcfg.schoolYear || '') + ' enrollment form will be available here from ' + fmt(wcfg.open) + ' through ' + fmt(wcfg.close) + '.'; }
+    var wClosed = !preview && wcfg.open && wcfg.close && (ymd < wcfg.open || ymd > wcfg.close);
+    if (wClosed) {
+      var cl = $('[data-w-closed]'); cl.hidden = false;
+      var sb = $('[data-submit]', wf); sb.disabled = true; sb.textContent = ymd < wcfg.open ? 'Opens ' + fmt(wcfg.open) : 'Enrollment closed';
+      if (ymd < wcfg.open) { $('[data-w-closed-title]').textContent = 'Enrollment opens ' + fmt(wcfg.open); $('[data-w-closed-msg]').textContent = 'You can look over the form below now. Submissions open ' + fmt(wcfg.open) + ' and close ' + fmt(wcfg.close) + '.'; }
       else { $('[data-w-closed-title]').textContent = 'Enrollment is closed'; $('[data-w-closed-msg]').textContent = 'The ' + (wcfg.schoolYear || '') + ' enrollment window ended ' + fmt(wcfg.close) + '. Questions? Call ' + ct.phone + '.'; }
     }
     var wSetEmail = function (msg) { wEmail.setCustomValidity(msg ? 'Check your email address.' : ''); wMsg.hidden = !msg; wMsg.textContent = msg || ''; return !msg; };
@@ -345,6 +347,7 @@
     wEmail.addEventListener('blur', wCheckEmail);
     wf.addEventListener('submit', function (e) {
       e.preventDefault(); wErr.hidden = true;
+      if (wClosed) { wErr.hidden = false; wErr.textContent = 'Enrollment is open ' + fmt(wcfg.open) + ' – ' + fmt(wcfg.close) + '. Please come back then to submit.'; return; }
       var bad = $$('[required]', wf).filter(function (i) { return !i.checkValidity(); });
       if (bad.length) { bad[0].reportValidity(); return; }
       wBtn.disabled = true; wBtn.textContent = 'Checking…';
@@ -368,7 +371,7 @@
       }).catch(function () {
         wErr.hidden = false;
         wErr.textContent = 'We couldn’t send that right now. Please try again, or call ' + ct.phone + '.';
-      }).then(function () { wBtn.disabled = false; wBtn.textContent = 'Submit enrollment'; });
+      }).then(function () { if (!wClosed) { wBtn.disabled = false; wBtn.textContent = 'Submit enrollment'; } });
     });
     $('[data-w-again]').addEventListener('click', function () { wf.reset(); wThanks.hidden = true; window.scrollTo(0, 0); $('[name=student]', wf).focus(); });
   }
