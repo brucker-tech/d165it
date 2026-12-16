@@ -59,7 +59,7 @@ window.D165 = {
   warranty: { open: "2027-01-04", close: "2027-01-29", schoolYear: "2026–27" },
 
   links: {
-    warrantyPayment: "https://osp.osmsinc.com/marengo165",   // payment site shown after a warranty enrollment
+    warrantyPayment: "https://marengo.revtrak.net/",   // payment site shown after a warranty enrollment
     resourceRequest: "https://sdpc.a4l.org/new_request.php?districtID=6372",
     approvedApps: "https://insight.lightspeedsystems.app/public-applications/#/b44c769b71ee44faa925d81ceac10595",
     careFlyer: "assets/docs/Taking-Care-of-Your-Chromebook.pdf",
