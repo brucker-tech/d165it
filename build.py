@@ -494,11 +494,13 @@ REG_PAGE = f"""<!doctype html>
     </div>
   </section>
 
-  <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
-    <section class="card" aria-labelledby="kd" style="flex:1 1 440px;min-width:0"><h2 id="kd" class="eyebrow" style="margin:0 0 6px">Key dates</h2><ul class="reg-dates" data-reg-dates></ul></section>
-    <section class="card" aria-labelledby="wb" style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:12px"><h2 id="wb" class="eyebrow" style="margin:0">What you'll need (new students)</h2><ul class="reg-checks" data-reg-checks></ul>
-      <p style="margin:0;background:var(--bg);border-radius:10px;padding:12px 14px;font-size:15px"><strong>How it works:</strong> request an account by completing the required fields, sign in to the secure New Student Enrollment system, then complete the form and upload your documents.</p></section>
+  <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start" data-reg-dates-wrap>
+    <section class="card" aria-labelledby="kd1" style="flex:1 1 440px;min-width:0"><h2 id="kd1" class="eyebrow" style="margin:0 0 6px">Key Dates 26–27 School Year</h2><ul class="reg-dates"><li><span>Dates will be posted here.</span></li></ul></section>
+    <section class="card" aria-labelledby="kd2" style="flex:1 1 440px;min-width:0"><h2 id="kd2" class="eyebrow" style="margin:0 0 6px">Key Dates 27–28 School Year</h2><ul class="reg-dates"><li><span>Dates will be posted here.</span></li></ul></section>
   </div>
+
+  <section class="card" aria-labelledby="wb" style="display:flex;flex-direction:column;gap:12px"><h2 id="wb" class="eyebrow" style="margin:0">What you'll need (new students)</h2><ul class="reg-checks" data-reg-checks></ul>
+    <p style="margin:0;background:var(--bg);border-radius:10px;padding:12px 14px;font-size:15px"><strong>How it works:</strong> request an account by completing the required fields, sign in to the secure New Student Enrollment system, then complete the form and upload your documents.</p></section>
 
   <section aria-labelledby="hp" style="display:flex;flex-direction:column;gap:12px">
     <h2 id="hp" class="eyebrow" style="margin:0">Questions? We're here to help</h2>
