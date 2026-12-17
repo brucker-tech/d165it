@@ -9,8 +9,8 @@
   var DEFAULTS = {
     announcements: [{ status: 'Coming soon', title: '2027–2028 returning student registration', details: 'Returning student registration opens in March 2027. Registration fees are due April 1, 2027.' }],
     dates: [
-      { date: 'March 2027', title: 'Returning student registration opens', detail: '2027–2028 school year · sign in to Family Access' },
-      { date: '4/1/2027', title: 'Registration fees due', detail: '2027–2028 school year' }
+      { date: 'March 2027', title: 'Returning student registration opens', detail: 'Sign in to Family Access', school: '27-28' },
+      { date: '4/1/2027', title: 'Registration fees due', detail: '', school: '27-28' }
     ],
     steps: [
       { type: 'Button', label: 'New student enrollment', link: 'https://skyward.iscorp.com/MarengoUnion165ILStuSTS/NewStudentEnrollment/NewGuardianLoginRequest' },
@@ -53,11 +53,25 @@
     document.querySelectorAll('[data-reg-new]').forEach(function (a) { a.href = newUrl; });
     document.querySelectorAll('[data-reg-ret]').forEach(function (a) { a.href = retUrl; });
 
-    var dates = data.dates || [];
-    $('[data-reg-dates]').innerHTML = dates.length ? dates.map(function (d) {
-      var c = chip(d.date);
-      return '<li><span class="reg-chip"><small>' + esc(c[0]) + '</small><b>' + esc(c[1]) + '</b></span><span><strong>' + esc(d.title) + '</strong>' + (d.detail ? '<span>' + esc(d.detail) + '</span>' : '') + '</span></li>';
-    }).join('') : '<li><span>Dates will be posted here.</span></li>';
+    // Key dates: one card per school year. YEARS always show (empty ones say "posted here");
+    // the sheet's "School year" column (e.g. 26-27) decides which card a row goes in.
+    var YEARS = ['26-27', '27-28'];
+    var norm = function (s) { return String(s || '').trim().replace(/\s+/g, '').replace(/[\u2013\u2014]/g, '-').replace(/^20(\d\d)-(?:20)?(\d\d)$/, '$1-$2'); };
+    var groups = {}, order = YEARS.slice();
+    (data.dates || []).forEach(function (d) {
+      var y = norm(d.school) || YEARS[YEARS.length - 1];
+      if (order.indexOf(y) < 0) order.push(y);
+      (groups[y] = groups[y] || []).push(d);
+    });
+    order.sort();
+    $('[data-reg-dates-wrap]').innerHTML = order.map(function (y, k) {
+      var rows = groups[y] || [];
+      return '<section class="card" aria-labelledby="kd' + k + '" style="flex:1 1 440px;min-width:0"><h2 id="kd' + k + '" class="eyebrow" style="margin:0 0 6px">Key Dates ' + esc(y.replace('-', '\u2013')) + ' School Year</h2><ul class="reg-dates">' +
+        (rows.length ? rows.map(function (d) {
+          var c = chip(d.date);
+          return '<li><span class="reg-chip"><small>' + esc(c[0]) + '</small><b>' + esc(c[1]) + '</b></span><span><strong>' + esc(d.title) + '</strong>' + (d.detail ? '<span>' + esc(d.detail) + '</span>' : '') + '</span></li>';
+        }).join('') : '<li><span>Dates will be posted here.</span></li>') + '</ul></section>';
+    }).join('');
 
     var checks = (data.steps || []).filter(function (s) { return /check/i.test(s.type); });
     $('[data-reg-checks]').innerHTML = checks.map(function (c) {
